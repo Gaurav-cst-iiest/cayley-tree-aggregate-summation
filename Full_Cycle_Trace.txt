@@ -1,0 +1,189 @@
+================================================================================
+FULL CYCLE-BY-CYCLE TRACE — AGGREGATE SUMMATION ON CAYLEY TREE
+All nodes = 3 = 00011 (5-bit memory)
+Expected sum = 9 × 3 = 27 = 11011
+Using CORRECTED Boolean formulas:
+  S_new  = l XOR r XOR s XOR C1
+  C1_new = MAJ(l,r,s) XOR (C1 AND (l XOR r XOR s)) XOR C2
+  C2_new = (l.r.s.C1) + (C2.MAJ(l,r,s)) + (C1.C2.(l+r+s))
+  MAJ(a,b,c) = (a.b)+(b.c)+(a.c)
+  (l+r+s) = l OR r OR s
+================================================================================
+
+TREE:
+              ROOT (B=0000000, 7-bit)
+           /      |      \
+     I1(00011)  I2(00011)  I3(00011)
+      /  \       /  \       /  \
+  L1(00011) L2(00011) L3(00011) L4(00011) L5(00011) L6(00011)
+
+BITS LSB-FIRST (all nodes identical):
+  3 = 00011: b0=1, b1=1, b2=0, b3=0, b4=0
+
+INITIALIZATION:
+  Leaves:        Start=1, S=0, C1=0, C2=0
+  Intermediates: Start=0, S=0, C1=0, C2=0
+  Root:          Start=0, S=0, C1=0, C2=0, B=0000000
+
+================================================================================
+CYCLE 1 — Leaves read bit[0], set S, shift memory
+================================================================================
+Each leaf: Start=1 → read LSB=1 → S=1 → circular right shift memory
+
+  L1: bit[0]=1 → S=1, Start=1, C1=0, C2=0 | mem: 00011 → 10001
+  L2: bit[0]=1 → S=1, Start=1, C1=0, C2=0 | mem: 00011 → 10001
+  L3: bit[0]=1 → S=1, Start=1, C1=0, C2=0 | mem: 00011 → 10001
+  L4: bit[0]=1 → S=1, Start=1, C1=0, C2=0 | mem: 00011 → 10001
+  L5: bit[0]=1 → S=1, Start=1, C1=0, C2=0 | mem: 00011 → 10001
+  L6: bit[0]=1 → S=1, Start=1, C1=0, C2=0 | mem: 00011 → 10001
+
+  Intermediates: Start=0, no change
+  Root: Start=0, no change
+
+================================================================================
+CYCLE 2 — Intermediates receive leaf S, compute; Root receives intermediate S
+================================================================================
+All intermediates are IDENTICAL this cycle: l=1, r=1, s=bit[0]=1, C1=0, C2=0
+
+--- I1 (same for I2, I3): l=1, r=1, s=1, C1=0, C2=0 ---
+  Total = 1+1+1+0+2×0 = 3
+  xrs = 1 XOR 1 XOR 1 = 1
+  MAJ(1,1,1) = 1
+  S_new  = 1 XOR 0 = 1
+  C1_new = 1 XOR (0 AND 1) XOR 0 = 1
+  C2_new = (1·1·1·0) + (0·1) + (0·0·1) = 0+0+0 = 0
+  → All intermediates: S=1, C1=1, C2=0, Start=1 | mem: 00011 → 10001
+
+--- ROOT: l=I1.S=1, r=I2.S=1, s=I3.S=1, C1=0, C2=0 ---
+  Total = 1+1+1+0+2×0 = 3
+  S_new = 1, C1_new = 1, C2_new = 0
+  → ROOT: S=1, C1=1, C2=0, Start=1
+  ROOT stores bit[0] = 1
+
+Leaves shift and send bit[1]:
+  All leaves: LSB of 10001 = 1 → S=1 | mem: 10001 → 11000
+
+================================================================================
+CYCLE 3 — Key cycle: l=r=s=1 WITH C1=1 → Total=4 → C2 activates!
+================================================================================
+All intermediates: l=1, r=1, s=bit[1]=1, C1=1, C2=0
+
+--- I1 (same for I2, I3): l=1, r=1, s=1, C1=1, C2=0 ---
+  Total = 1+1+1+1+2×0 = 4
+  xrs = 1 XOR 1 XOR 1 = 1
+  MAJ(1,1,1) = 1
+  S_new  = 1 XOR C1 = 1 XOR 1 = 0
+  C1_new = 1 XOR (1 AND 1) XOR 0 = 1 XOR 1 XOR 0 = 0
+  C2_new = (1·1·1·1) + (0·1) + (1·0·1) = 1+0+0 = 1   ← C2 goes HIGH!
+  → All intermediates: S=0, C1=0, C2=1, Start=1 | mem: 10001 → 11000
+
+--- ROOT: l=I1.S=0, r=I2.S=0, s=I3.S=0, C1=1, C2=0 ---
+  Total = 0+0+0+1+2×0 = 1
+  S_new = 1, C1_new = 0, C2_new = 0
+  → ROOT: S=1, C1=0, C2=0
+  ROOT stores bit[1] = 1 → B so far: 11 = 3
+
+Leaves shift and send bit[2]:
+  All leaves: LSB of 11000 = 0 → S=0 | mem: 11000 → 01100
+
+================================================================================
+CYCLE 4 — C2 drains into C1 at intermediates
+================================================================================
+All intermediates: l=0, r=0, s=bit[2]=0, C1=0, C2=1
+
+--- I1 (same for I2, I3): l=0, r=0, s=0, C1=0, C2=1 ---
+  Total = 0+0+0+0+2×1 = 2
+  xrs = 0 XOR 0 XOR 0 = 0
+  MAJ(0,0,0) = 0
+  S_new  = 0 XOR 0 = 0
+  C1_new = 0 XOR (0 AND 0) XOR C2 = 0 XOR 0 XOR 1 = 1
+  C2_new = (0·0·0·0) + (1·0) + (0·1·0) = 0   ← C2 drains to C1
+  → All intermediates: S=0, C1=1, C2=0, Start=1 | mem: 11000 → 01100
+
+--- ROOT: l=0, r=0, s=0, C1=0, C2=0 ---
+  Total = 0
+  S_new = 0, C1_new = 0, C2_new = 0
+  → ROOT: S=0, C1=0, C2=0
+  ROOT stores bit[2] = 0 → B so far: 011 = 3
+
+Leaves shift and send bit[3]:
+  All leaves: LSB of 01100 = 0 → S=0 | mem: 01100 → 00110
+
+================================================================================
+CYCLE 5 — C1 flushes at intermediates, sends to root
+================================================================================
+All intermediates: l=0, r=0, s=bit[3]=0, C1=1, C2=0
+
+--- I1 (same for I2, I3): l=0, r=0, s=0, C1=1, C2=0 ---
+  Total = 0+0+0+1+0 = 1
+  S_new  = 0 XOR C1 = 0 XOR 1 = 1
+  C1_new = 0 XOR (1 AND 0) XOR 0 = 0
+  C2_new = 0
+  → All intermediates: S=1, C1=0, C2=0, Start=1 | mem: 01100 → 00110
+
+--- ROOT: l=1, r=1, s=1, C1=0, C2=0 ---
+  Total = 1+1+1+0+0 = 3
+  S_new = 1, C1_new = 1, C2_new = 0
+  → ROOT: S=1, C1=1, C2=0
+  ROOT stores bit[3] = 1 → B so far: 1011 = 11
+
+Leaves shift and send bit[4]:
+  All leaves: LSB of 00110 = 0 → S=0 | mem: 00110 → 00011
+
+================================================================================
+CYCLE 6 — Intermediates done, root flushes C1
+================================================================================
+All intermediates: l=0, r=0, s=bit[4]=0, C1=0, C2=0
+
+--- I1 (same for I2, I3): l=0, r=0, s=0, C1=0, C2=0 ---
+  Total = 0 → S=0, C1=0, C2=0
+  → All intermediates: S=0, C1=0, C2=0 ← CARRY FULLY FLUSHED
+
+--- ROOT: l=0, r=0, s=0, C1=1, C2=0 ---
+  Total = 0+0+0+1+0 = 1
+  S_new = 1, C1_new = 0, C2_new = 0
+  → ROOT: S=1, C1=0, C2=0
+  ROOT stores bit[4] = 1 → B so far: 11011 = 27
+
+Leaves: data exhausted (bit_ptr=5=W), send S=0 from now on.
+
+================================================================================
+CYCLE 7 — Everything zero → DONE
+================================================================================
+
+--- All intermediates: l=0, r=0, s=0, C1=0, C2=0 → S=0, C1=0, C2=0
+
+--- ROOT: l=0, r=0, s=0, C1=0, C2=0 ---
+  Total = 0 → S=0, C1=0, C2=0
+  ROOT stores bit[5] = 0 → B so far: 011011 = 27
+
+  *** C1=0, C2=0 at ROOT and all nodes → Start=0 → COMPUTATION DONE ***
+
+================================================================================
+FINAL RESULT
+================================================================================
+Root memory (LSB first): bit0=1, bit1=1, bit2=0, bit3=1, bit4=1, bit5=0
+Binary (MSB first):      0 1 1 0 1 1
+Decimal:                 16+8+0+2+1 = 27
+
+Expected: 9 × 3 = 27  ✓
+
+================================================================================
+SUMMARY TABLE
+================================================================================
+
++-------+------------------+------------------+------------------+------------------+
+| Cycle | I1 (S,C1,C2)     | I2 (S,C1,C2)     | I3 (S,C1,C2)     | ROOT (S,C1,C2)   |
++-------+------------------+------------------+------------------+------------------+
+|   0   | 0, 0, 0 (wait)   | 0, 0, 0 (wait)   | 0, 0, 0 (wait)   | 0, 0, 0 (wait)   |
+|   1   | 0, 0, 0 (wait)   | 0, 0, 0 (wait)   | 0, 0, 0 (wait)   | 0, 0, 0 (wait)   |
+|   2   | 1, 1, 0          | 1, 1, 0          | 1, 1, 0          | 1, 1, 0 [bit0=1] |
+|   3   | 0, 0, 1          | 0, 0, 1          | 0, 0, 1          | 1, 0, 0 [bit1=1] |
+|   4   | 0, 1, 0          | 0, 1, 0          | 0, 1, 0          | 0, 0, 0 [bit2=0] |
+|   5   | 1, 0, 0          | 1, 0, 0          | 1, 0, 0          | 1, 1, 0 [bit3=1] |
+|   6   | 0, 0, 0          | 0, 0, 0          | 0, 0, 0          | 1, 0, 0 [bit4=1] |
+|   7   | 0, 0, 0          | 0, 0, 0          | 0, 0, 0          | 0, 0, 0 [bit5=0] |
++-------+------------------+------------------+------------------+------------------+
+
+Root accumulates: 1 → 11 → 011 → 1011 → 11011 → 011011 = 27
+================================================================================

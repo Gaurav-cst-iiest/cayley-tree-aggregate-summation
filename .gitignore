@@ -1,0 +1,31 @@
+# --- OS / editor temp files ---
+~$*
+*.tmp
+*.swp
+_wtest.txt
+
+# --- Python ---
+__pycache__/
+*.pyc
+
+# --- Vivado project & run outputs ---
+*.jou
+*.log
+*.str
+*.dcp
+.Xil/
+vivado*.backup*
+*.wdb
+xsim.dir/
+webtalk*.jou
+webtalk*.log
+dfx_runtime.txt
+
+# Vivado in-memory / managed project dirs (uncomment if you create them)
+# *.cache/
+# *.hw/
+# *.ip_user_files/
+# *.runs/
+# *.sim/
+# *.gen/
+# *.xpr

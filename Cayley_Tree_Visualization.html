@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cayley Tree Aggregate Summation — All nodes = 3</title>
+<style>
+:root { color-scheme: light; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: #f0f4f8;
+  color: #1a202c;
+  padding: 16px;
+}
+h1 { text-align: center; font-size: 20px; margin-bottom: 4px; color: #2d3748; }
+.subtitle { text-align: center; font-size: 13px; color: #718096; margin-bottom: 12px; }
+.controls {
+  display: flex; justify-content: center; align-items: center; gap: 12px;
+  margin-bottom: 16px;
+}
+.controls button {
+  padding: 8px 20px; border: none; border-radius: 6px;
+  font-size: 14px; font-weight: 600; cursor: pointer;
+  transition: all 0.15s;
+}
+.controls button:disabled { opacity: 0.4; cursor: default; }
+#prevBtn { background: #e2e8f0; color: #4a5568; }
+#prevBtn:hover:not(:disabled) { background: #cbd5e0; }
+#nextBtn { background: #3182ce; color: white; }
+#nextBtn:hover:not(:disabled) { background: #2b6cb0; }
+#cycleLabel {
+  font-size: 16px; font-weight: 700; color: #2d3748;
+  min-width: 140px; text-align: center;
+}
+.tree-container {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  position: relative;
+}
+.tree-svg {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 0;
+}
+.tree-svg line { stroke: #a0aec0; stroke-width: 2; }
+.tree-svg line.active { stroke: #3182ce; stroke-width: 2.5; }
+.tree-svg line.sending { stroke: #e53e3e; stroke-width: 3; }
+.node-row {
+  display: flex; justify-content: center; gap: 16px;
+  position: relative; z-index: 1;
+}
+.node-row.root-row { margin-bottom: 24px; }
+.node-row.int-row { margin-bottom: 24px; }
+.node {
+  background: white; border: 2px solid #cbd5e0; border-radius: 10px;
+  padding: 8px 10px; min-width: 115px; text-align: center;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.node.active { border-color: #3182ce; box-shadow: 0 0 0 3px rgba(49,130,206,0.2); }
+.node.inactive { border-color: #e2e8f0; opacity: 0.6; }
+.node-name {
+  font-weight: 700; font-size: 13px; margin-bottom: 4px;
+  padding: 2px 8px; border-radius: 4px; display: inline-block;
+}
+.node.root-node .node-name { background: #fed7d7; color: #c53030; }
+.node.int-node .node-name { background: #c6f6d5; color: #276749; }
+.node.leaf-node .node-name { background: #bee3f8; color: #2a4365; }
+.flags {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px;
+  font-size: 11px; margin: 4px 0;
+}
+.flag { display: flex; justify-content: space-between; }
+.flag-label { color: #718096; font-weight: 600; }
+.flag-val { font-family: 'Consolas', monospace; font-weight: 700; }
+.flag-val.changed { color: #e53e3e; }
+.flag-val.v1 { color: #2b6cb0; }
+.flag-val.v0 { color: #a0aec0; }
+.mem-row {
+  font-family: 'Consolas', monospace; font-size: 12px;
+  margin-top: 4px; padding: 3px 6px;
+  background: #edf2f7; border-radius: 4px;
+  letter-spacing: 2px;
+}
+.mem-row.changed { background: #fff5f5; }
+.arrow-label {
+  position: absolute; font-size: 10px; font-weight: 700;
+  background: #fff; padding: 1px 4px; border-radius: 3px;
+  color: #e53e3e; border: 1px solid #feb2b2;
+  z-index: 2;
+}
+.info-panel {
+  margin-top: 16px; background: white; border-radius: 10px;
+  padding: 14px 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  max-width: 800px; margin-left: auto; margin-right: auto;
+}
+.info-panel h3 { font-size: 14px; margin-bottom: 8px; color: #2d3748; }
+.info-panel p { font-size: 12px; line-height: 1.6; color: #4a5568; }
+.result-box {
+  margin-top: 12px; padding: 10px 14px; background: #f0fff4; border: 2px solid #48bb78;
+  border-radius: 8px; text-align: center; font-size: 14px; font-weight: 700; color: #276749;
+}
+.formula-box {
+  margin-top: 12px; padding: 8px 12px; background: #ebf8ff; border-radius: 6px;
+  font-family: 'Consolas', monospace; font-size: 11px; color: #2a4365;
+  line-height: 1.6;
+}
+</style>
+</head>
+<body>
+
+<h1>Cayley Tree Aggregate Summation</h1>
+<div class="subtitle">All 9 nodes = 3 (00011, 5-bit) &nbsp;|&nbsp; Expected sum = 9 &times; 3 = 27 = 11011</div>
+
+<div class="controls">
+  <button id="prevBtn" onclick="prev()">&#9664; Prev</button>
+  <span id="cycleLabel">INIT</span>
+  <button id="nextBtn" onclick="next()">Next &#9654;</button>
+</div>
+
+<div class="tree-container" id="treeContainer">
+  <svg class="tree-svg" id="treeSvg"></svg>
+  <div class="node-row root-row" id="rootRow"></div>
+  <div class="node-row int-row" id="intRow"></div>
+  <div class="node-row leaf-row" id="leafRow"></div>
+</div>
+
+<div class="info-panel" id="infoPanel"></div>
+
+<script>
+const cycleData = [
+  { label: 'INIT',
+    info: 'All nodes initialized. Leaves have Start=1 (ready to send). Intermediates and Root have Start=0 (waiting). Every node holds value 3 = 00011 in 5-bit memory. Root memory is 7 bits (all zeros).',
+    rootBits: [],
+    nodes: {
+      ROOT: { S:0, C1:0, C2:0, St:0, mem:"0000000" },
+      I1: { S:0, C1:0, C2:0, St:0, mem:"00011" },
+      I2: { S:0, C1:0, C2:0, St:0, mem:"00011" },
+      I3: { S:0, C1:0, C2:0, St:0, mem:"00011" },
+      L1: { S:0, C1:0, C2:0, St:1, mem:"00011" },
+      L2: { S:0, C1:0, C2:0, St:1, mem:"00011" },
+      L3: { S:0, C1:0, C2:0, St:1, mem:"00011" },
+      L4: { S:0, C1:0, C2:0, St:1, mem:"00011" },
+      L5: { S:0, C1:0, C2:0, St:1, mem:"00011" },
+      L6: { S:0, C1:0, C2:0, St:1, mem:"00011" }
+    }
+  },
+  { label: 'CYCLE 1',
+    info: 'Leaves read bit[0]=1 (LSB of 00011), set S=1, then circular-right-shift memory (00011 -> 10001). Intermediates and Root still waiting (Start=0).',
+    rootBits: [],
+    nodes: {
+      ROOT: { S:0, C1:0, C2:0, St:0, mem:"0000000" },
+      I1: { S:0, C1:0, C2:0, St:0, mem:"00011" },
+      I2: { S:0, C1:0, C2:0, St:0, mem:"00011" },
+      I3: { S:0, C1:0, C2:0, St:0, mem:"00011" },
+      L1: { S:1, C1:0, C2:0, St:1, mem:"10001" },
+      L2: { S:1, C1:0, C2:0, St:1, mem:"10001" },
+      L3: { S:1, C1:0, C2:0, St:1, mem:"10001" },
+      L4: { S:1, C1:0, C2:0, St:1, mem:"10001" },
+      L5: { S:1, C1:0, C2:0, St:1, mem:"10001" },
+      L6: { S:1, C1:0, C2:0, St:1, mem:"10001" }
+    }
+  },
+  { label: 'CYCLE 2',
+    info: 'Intermediates activate! Each receives l=1, r=1 from children, own s=1 (bit[0]). Total = 1+1+1+0+0 = 3. S=1, C1=1, C2=0. Root receives three 1s from intermediates, Total=3: S=1, C1=1. Stores bit[0]=1. Leaves send bit[1]=1.',
+    rootBits: [1],
+    nodes: {
+      ROOT: { S:1, C1:1, C2:0, St:1, mem:"0000001" },
+      I1: { S:1, C1:1, C2:0, St:1, mem:"10001" },
+      I2: { S:1, C1:1, C2:0, St:1, mem:"10001" },
+      I3: { S:1, C1:1, C2:0, St:1, mem:"10001" },
+      L1: { S:1, C1:0, C2:0, St:1, mem:"11000" },
+      L2: { S:1, C1:0, C2:0, St:1, mem:"11000" },
+      L3: { S:1, C1:0, C2:0, St:1, mem:"11000" },
+      L4: { S:1, C1:0, C2:0, St:1, mem:"11000" },
+      L5: { S:1, C1:0, C2:0, St:1, mem:"11000" },
+      L6: { S:1, C1:0, C2:0, St:1, mem:"11000" }
+    }
+  },
+  { label: 'CYCLE 3',
+    info: 'KEY CYCLE! Intermediates: l=1, r=1, s=1, C1=1. Total = 4! C2 goes HIGH for the first time. S=0, C1=0, C2=1. This is where the CORRECTED formula matters: (l*r*s*C1) = 1. Root receives three 0s + its C1=1: Total=1, stores bit[1]=1.',
+    rootBits: [1,1],
+    nodes: {
+      ROOT: { S:1, C1:0, C2:0, St:1, mem:"0000011" },
+      I1: { S:0, C1:0, C2:1, St:1, mem:"11000" },
+      I2: { S:0, C1:0, C2:1, St:1, mem:"11000" },
+      I3: { S:0, C1:0, C2:1, St:1, mem:"11000" },
+      L1: { S:0, C1:0, C2:0, St:1, mem:"01100" },
+      L2: { S:0, C1:0, C2:0, St:1, mem:"01100" },
+      L3: { S:0, C1:0, C2:0, St:1, mem:"01100" },
+      L4: { S:0, C1:0, C2:0, St:1, mem:"01100" },
+      L5: { S:0, C1:0, C2:0, St:1, mem:"01100" },
+      L6: { S:0, C1:0, C2:0, St:1, mem:"01100" }
+    }
+  },
+  { label: 'CYCLE 4',
+    info: 'C2 DRAINS: Intermediates have all inputs=0, C2=1 (weight 2). Total = 2. C2 cascades down: C1_new=1, C2_new=0. S=0. Root receives all 0s, no carries: Total=0, stores bit[2]=0.',
+    rootBits: [1,1,0],
+    nodes: {
+      ROOT: { S:0, C1:0, C2:0, St:1, mem:"0000011" },
+      I1: { S:0, C1:1, C2:0, St:1, mem:"01100" },
+      I2: { S:0, C1:1, C2:0, St:1, mem:"01100" },
+      I3: { S:0, C1:1, C2:0, St:1, mem:"01100" },
+      L1: { S:0, C1:0, C2:0, St:1, mem:"00110" },
+      L2: { S:0, C1:0, C2:0, St:1, mem:"00110" },
+      L3: { S:0, C1:0, C2:0, St:1, mem:"00110" },
+      L4: { S:0, C1:0, C2:0, St:1, mem:"00110" },
+      L5: { S:0, C1:0, C2:0, St:1, mem:"00110" },
+      L6: { S:0, C1:0, C2:0, St:1, mem:"00110" }
+    }
+  },
+  { label: 'CYCLE 5',
+    info: 'C1 FLUSHES at intermediates: all inputs=0, C1=1. Total=1. S=1, C1=0. Root receives three 1s: Total = 1+1+1+0+0 = 3. S=1, C1=1. Stores bit[3]=1.',
+    rootBits: [1,1,0,1],
+    nodes: {
+      ROOT: { S:1, C1:1, C2:0, St:1, mem:"0001011" },
+      I1: { S:1, C1:0, C2:0, St:1, mem:"00110" },
+      I2: { S:1, C1:0, C2:0, St:1, mem:"00110" },
+      I3: { S:1, C1:0, C2:0, St:1, mem:"00110" },
+      L1: { S:0, C1:0, C2:0, St:1, mem:"00011" },
+      L2: { S:0, C1:0, C2:0, St:1, mem:"00011" },
+      L3: { S:0, C1:0, C2:0, St:1, mem:"00011" },
+      L4: { S:0, C1:0, C2:0, St:1, mem:"00011" },
+      L5: { S:0, C1:0, C2:0, St:1, mem:"00011" },
+      L6: { S:0, C1:0, C2:0, St:1, mem:"00011" }
+    }
+  },
+  { label: 'CYCLE 6',
+    info: 'Intermediates fully flushed (all flags zero). Root flushes its C1: inputs=0, C1=1. Total=1. S=1, C1=0. Stores bit[4]=1. Root B now = 11011 = 27!',
+    rootBits: [1,1,0,1,1],
+    nodes: {
+      ROOT: { S:1, C1:0, C2:0, St:1, mem:"0011011" },
+      I1: { S:0, C1:0, C2:0, St:1, mem:"00011" },
+      I2: { S:0, C1:0, C2:0, St:1, mem:"00011" },
+      I3: { S:0, C1:0, C2:0, St:1, mem:"00011" },
+      L1: { S:0, C1:0, C2:0, St:1, mem:"00011" },
+      L2: { S:0, C1:0, C2:0, St:1, mem:"00011" },
+      L3: { S:0, C1:0, C2:0, St:1, mem:"00011" },
+      L4: { S:0, C1:0, C2:0, St:1, mem:"00011" },
+      L5: { S:0, C1:0, C2:0, St:1, mem:"00011" },
+      L6: { S:0, C1:0, C2:0, St:1, mem:"00011" }
+    }
+  },
+  { label: 'CYCLE 7 - DONE',
+    info: 'All S, C1, C2 are zero everywhere. COMPUTATION COMPLETE! Root memory = 0011011. Significant bits: 11011 = 27 = 9 x 3. CORRECT!',
+    rootBits: [1,1,0,1,1,0],
+    nodes: {
+      ROOT: { S:0, C1:0, C2:0, St:1, mem:"0011011" },
+      I1: { S:0, C1:0, C2:0, St:1, mem:"00011" },
+      I2: { S:0, C1:0, C2:0, St:1, mem:"00011" },
+      I3: { S:0, C1:0, C2:0, St:1, mem:"00011" },
+      L1: { S:0, C1:0, C2:0, St:1, mem:"00011" },
+      L2: { S:0, C1:0, C2:0, St:1, mem:"00011" },
+      L3: { S:0, C1:0, C2:0, St:1, mem:"00011" },
+      L4: { S:0, C1:0, C2:0, St:1, mem:"00011" },
+      L5: { S:0, C1:0, C2:0, St:1, mem:"00011" },
+      L6: { S:0, C1:0, C2:0, St:1, mem:"00011" }
+    }
+  }
+];
+
+const nodeNames = ['ROOT','I1','I2','I3','L1','L2','L3','L4','L5','L6'];
+const nodeTypes = {
+  ROOT:'root-node', I1:'int-node', I2:'int-node', I3:'int-node',
+  L1:'leaf-node', L2:'leaf-node', L3:'leaf-node', L4:'leaf-node',
+  L5:'leaf-node', L6:'leaf-node'
+};
+
+const edges = [
+  ['ROOT','I1'],['ROOT','I2'],['ROOT','I3'],
+  ['I1','L1'],['I1','L2'],
+  ['I2','L3'],['I2','L4'],
+  ['I3','L5'],['I3','L6']
+];
+
+let currentCycle = 0;
+let nodeEls = {};
+
+function createNodeEl(name) {
+  const div = document.createElement('div');
+  div.className = 'node ' + nodeTypes[name];
+  div.id = 'node-' + name;
+  var icon = name === 'ROOT' ? 'ROOT' : name;
+  var badge = name === 'ROOT' ? 'root' : name.startsWith('I') ? 'intermediate' : 'leaf';
+  div.innerHTML =
+    '<div class="node-name">' + icon + ' (' + badge + ')</div>' +
+    '<div class="flags">' +
+      '<div class="flag"><span class="flag-label">S:</span><span class="flag-val" id="' + name + '-S">0</span></div>' +
+      '<div class="flag"><span class="flag-label">C1:</span><span class="flag-val" id="' + name + '-C1">0</span></div>' +
+      '<div class="flag"><span class="flag-label">C2:</span><span class="flag-val" id="' + name + '-C2">0</span></div>' +
+      '<div class="flag"><span class="flag-label">St:</span><span class="flag-val" id="' + name + '-St">0</span></div>' +
+    '</div>' +
+    '<div class="mem-row" id="' + name + '-mem">00011</div>';
+  return div;
+}
+
+function init() {
+  var rootRow = document.getElementById('rootRow');
+  var intRow = document.getElementById('intRow');
+  var leafRow = document.getElementById('leafRow');
+
+  nodeEls['ROOT'] = createNodeEl('ROOT');
+  rootRow.appendChild(nodeEls['ROOT']);
+
+  var ints = ['I1','I2','I3'];
+  for (var i = 0; i < ints.length; i++) {
+    nodeEls[ints[i]] = createNodeEl(ints[i]);
+    intRow.appendChild(nodeEls[ints[i]]);
+  }
+
+  var lvs = ['L1','L2','L3','L4','L5','L6'];
+  for (var i = 0; i < lvs.length; i++) {
+    nodeEls[lvs[i]] = createNodeEl(lvs[i]);
+    leafRow.appendChild(nodeEls[lvs[i]]);
+  }
+
+  render(0);
+  setTimeout(drawLines, 100);
+  window.addEventListener('resize', function() { drawLines(); });
+}
+
+function drawLines() {
+  var svg = document.getElementById('treeSvg');
+  var container = document.getElementById('treeContainer');
+  var rect = container.getBoundingClientRect();
+  svg.setAttribute('viewBox', '0 0 ' + rect.width + ' ' + rect.height);
+  svg.innerHTML = '';
+
+  // Remove old arrow labels
+  var oldLabels = document.querySelectorAll('.arrow-label');
+  for (var i = 0; i < oldLabels.length; i++) oldLabels[i].remove();
+
+  var data = cycleData[currentCycle];
+
+  for (var e = 0; e < edges.length; e++) {
+    var parent = edges[e][0];
+    var child = edges[e][1];
+    var pEl = document.getElementById('node-' + parent);
+    var cEl = document.getElementById('node-' + child);
+    if (!pEl || !cEl) continue;
+
+    var pRect = pEl.getBoundingClientRect();
+    var cRect = cEl.getBoundingClientRect();
+
+    var x1 = pRect.left + pRect.width/2 - rect.left;
+    var y1 = pRect.top + pRect.height - rect.top;
+    var x2 = cRect.left + cRect.width/2 - rect.left;
+    var y2 = cRect.top - rect.top;
+
+    var line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    line.setAttribute('x1', x1);
+    line.setAttribute('y1', y1);
+    line.setAttribute('x2', x2);
+    line.setAttribute('y2', y2);
+
+    var childData = data.nodes[child];
+    var parentData = data.nodes[parent];
+    if (childData.S === 1 && (parentData.St === 1 || currentCycle >= 1)) {
+      line.classList.add('sending');
+    } else if (parentData.St === 1 || childData.St === 1) {
+      line.classList.add('active');
+    }
+
+    svg.appendChild(line);
+
+    // Arrow label showing S value being sent upward
+    if (childData.St === 1 && currentCycle > 0) {
+      var midX = (x1 + x2) / 2;
+      var midY = (y1 + y2) / 2;
+      var labelDiv = document.createElement('div');
+      labelDiv.className = 'arrow-label';
+      labelDiv.textContent = 'S=' + childData.S;
+      labelDiv.style.left = (midX - 14) + 'px';
+      labelDiv.style.top = (midY - 8) + 'px';
+      if (childData.S === 1) {
+        labelDiv.style.color = '#e53e3e';
+        labelDiv.style.borderColor = '#feb2b2';
+      } else {
+        labelDiv.style.color = '#a0aec0';
+        labelDiv.style.borderColor = '#e2e8f0';
+      }
+      container.appendChild(labelDiv);
+    }
+  }
+}
+
+function render(idx) {
+  // Remove old arrow labels
+  var oldLabels = document.querySelectorAll('.arrow-label');
+  for (var i = 0; i < oldLabels.length; i++) oldLabels[i].remove();
+
+  var data = cycleData[idx];
+  var prev = idx > 0 ? cycleData[idx - 1] : null;
+
+  document.getElementById('cycleLabel').textContent = data.label;
+  document.getElementById('prevBtn').disabled = (idx === 0);
+  document.getElementById('nextBtn').disabled = (idx === cycleData.length - 1);
+
+  for (var n = 0; n < nodeNames.length; n++) {
+    var name = nodeNames[n];
+    var nd = data.nodes[name];
+    var pnd = prev ? prev.nodes[name] : null;
+    var el = nodeEls[name];
+
+    if (nd.St === 1) {
+      el.classList.add('active');
+      el.classList.remove('inactive');
+    } else {
+      el.classList.remove('active');
+      el.classList.add('inactive');
+    }
+
+    var flags = ['S', 'C1', 'C2', 'St'];
+    for (var f = 0; f < flags.length; f++) {
+      var flag = flags[f];
+      var valEl = document.getElementById(name + '-' + flag);
+      valEl.textContent = nd[flag];
+      valEl.className = 'flag-val';
+      if (pnd && nd[flag] !== pnd[flag]) {
+        valEl.classList.add('changed');
+      } else if (nd[flag] === 1) {
+        valEl.classList.add('v1');
+      } else {
+        valEl.classList.add('v0');
+      }
+    }
+
+    var memEl = document.getElementById(name + '-mem');
+    memEl.textContent = nd.mem;
+    if (pnd && nd.mem !== pnd.mem) {
+      memEl.classList.add('changed');
+    } else {
+      memEl.classList.remove('changed');
+    }
+  }
+
+  // Info panel
+  var panel = document.getElementById('infoPanel');
+  var html = '<h3>' + data.label + '</h3><p>' + data.info + '</p>';
+
+  if (data.rootBits && data.rootBits.length > 0) {
+    var bits = data.rootBits;
+    var decVal = 0;
+    for (var i = 0; i < bits.length; i++) {
+      decVal += bits[i] * Math.pow(2, i);
+    }
+    var binStr = '';
+    for (var i = bits.length - 1; i >= 0; i--) {
+      binStr += bits[i];
+    }
+    html += '<div class="formula-box">Root bits collected (MSB first): <b>' + binStr + '</b> = decimal <b>' + decVal + '</b></div>';
+  }
+
+  if (data.label.indexOf('DONE') !== -1) {
+    html += '<div class="result-box">RESULT: Root memory = 11011 = 27 = 9 x 3 --- CORRECT!</div>';
+  }
+
+  panel.innerHTML = html;
+
+  drawLines();
+}
+
+function next() {
+  if (currentCycle < cycleData.length - 1) {
+    currentCycle++;
+    render(currentCycle);
+  }
+}
+
+function prev() {
+  if (currentCycle > 0) {
+    currentCycle--;
+    render(currentCycle);
+  }
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'ArrowRight' || e.key === ' ') next();
+  if (e.key === 'ArrowLeft') prev();
+});
+
+init();
+</script>
+</body>
+</html>

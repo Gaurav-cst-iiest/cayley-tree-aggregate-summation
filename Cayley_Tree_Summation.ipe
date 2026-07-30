@@ -1,0 +1,2132 @@
+<?xml version="1.0"?>
+<!DOCTYPE ipe SYSTEM "ipe.dtd">
+<ipe version="70218" creator="CayleyTreeGen">
+<info title="Cayley Tree Aggregate Summation"/>
+<ipestyle name="basic">
+<symbol name="arrow/normal(spx)" transformations="translations">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m -1 0.333 l -1 -0.333 l h
+</path>
+</symbol>
+<symbol name="arrow/normal/small(spx)" transformations="translations">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m -0.75 0.25 l -0.75 -0.25 l h
+</path>
+</symbol>
+<pen name="heavier" value="0.8"/>
+<pen name="fat" value="1.2"/>
+<pen name="ultrafat" value="2"/>
+<arrowsize name="small" value="5"/>
+<color name="red" value="1 0 0"/>
+<color name="green" value="0 0.6 0"/>
+<color name="blue" value="0 0 1"/>
+<textsize name="large" value="\large"/>
+<textsize name="Large" value="\Large"/>
+<textsize name="small" value="\small"/>
+<textsize name="footnote" value="\footnotesize"/>
+<textsize name="tiny" value="\tiny"/>
+<textstyle name="bold" begin="\textbf{" end="}"/>
+<textstyle name="center" begin="\begin{center}" end="\end{center}"/>
+<layout paper="595 842" origin="0 0" frame="595 842"/>
+</ipestyle>
+<page title="INIT">
+<text transformations="translations" pos="296 780" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="14" style="bold">Aggregate Summation: INIT</text>
+<text transformations="translations" pos="296 762" stroke="0.4 0.4 0.4" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">All nodes = 3 (00011)  |  Expected sum = 27 = 11011</text>
+<path stroke="0.75 0.75 0.75" pen="0.5" arrow="normal/small">
+112 574 m
+296 666 l
+</path>
+<path stroke="0.75 0.75 0.75" pen="0.5" arrow="normal/small">
+296 574 m
+296 666 l
+</path>
+<path stroke="0.75 0.75 0.75" pen="0.5" arrow="normal/small">
+480 574 m
+296 666 l
+</path>
+<path stroke="0 0.3 0.8" pen="0.8" arrow="normal/small">
+56 414 m
+112 506 l
+</path>
+<path stroke="none" fill="1 1 1" pen="0">
+75.0 455.0 m
+93.0 455.0 l
+93.0 465.0 l
+75.0 465.0 l
+h
+</path>
+<text transformations="translations" pos="84.0 460.0" stroke="0.4 0.4 0.4" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=0</text>
+<path stroke="0 0.3 0.8" pen="0.8" arrow="normal/small">
+168 414 m
+112 506 l
+</path>
+<path stroke="none" fill="1 1 1" pen="0">
+131.0 455.0 m
+149.0 455.0 l
+149.0 465.0 l
+131.0 465.0 l
+h
+</path>
+<text transformations="translations" pos="140.0 460.0" stroke="0.4 0.4 0.4" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=0</text>
+<path stroke="0 0.3 0.8" pen="0.8" arrow="normal/small">
+240 414 m
+296 506 l
+</path>
+<path stroke="none" fill="1 1 1" pen="0">
+259.0 455.0 m
+277.0 455.0 l
+277.0 465.0 l
+259.0 465.0 l
+h
+</path>
+<text transformations="translations" pos="268.0 460.0" stroke="0.4 0.4 0.4" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=0</text>
+<path stroke="0 0.3 0.8" pen="0.8" arrow="normal/small">
+352 414 m
+296 506 l
+</path>
+<path stroke="none" fill="1 1 1" pen="0">
+315.0 455.0 m
+333.0 455.0 l
+333.0 465.0 l
+315.0 465.0 l
+h
+</path>
+<text transformations="translations" pos="324.0 460.0" stroke="0.4 0.4 0.4" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=0</text>
+<path stroke="0 0.3 0.8" pen="0.8" arrow="normal/small">
+424 414 m
+480 506 l
+</path>
+<path stroke="none" fill="1 1 1" pen="0">
+443.0 455.0 m
+461.0 455.0 l
+461.0 465.0 l
+443.0 465.0 l
+h
+</path>
+<text transformations="translations" pos="452.0 460.0" stroke="0.4 0.4 0.4" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=0</text>
+<path stroke="0 0.3 0.8" pen="0.8" arrow="normal/small">
+536 414 m
+480 506 l
+</path>
+<path stroke="none" fill="1 1 1" pen="0">
+499.0 455.0 m
+517.0 455.0 l
+517.0 465.0 l
+499.0 465.0 l
+h
+</path>
+<text transformations="translations" pos="508.0 460.0" stroke="0.4 0.4 0.4" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=0</text>
+<path stroke="0.7 0.7 0.7" fill="0.94 0.94 0.94" pen="0.6">
+248 666 m
+344 666 l
+344 734 l
+248 734 l
+h
+</path>
+<text transformations="translations" pos="296 722" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">ROOT</text>
+<text transformations="translations" pos="296 704" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=0  C1=0</text>
+<text transformations="translations" pos="296 692" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=0</text>
+<text transformations="translations" pos="296 676" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[0000000]</text>
+<path stroke="0.7 0.7 0.7" fill="0.94 0.94 0.94" pen="0.6">
+64 506 m
+160 506 l
+160 574 l
+64 574 l
+h
+</path>
+<text transformations="translations" pos="112 562" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">I1</text>
+<text transformations="translations" pos="112 544" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=0  C1=0</text>
+<text transformations="translations" pos="112 532" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=0</text>
+<text transformations="translations" pos="112 516" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[00011]</text>
+<path stroke="0.7 0.7 0.7" fill="0.94 0.94 0.94" pen="0.6">
+248 506 m
+344 506 l
+344 574 l
+248 574 l
+h
+</path>
+<text transformations="translations" pos="296 562" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">I2</text>
+<text transformations="translations" pos="296 544" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=0  C1=0</text>
+<text transformations="translations" pos="296 532" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=0</text>
+<text transformations="translations" pos="296 516" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[00011]</text>
+<path stroke="0.7 0.7 0.7" fill="0.94 0.94 0.94" pen="0.6">
+432 506 m
+528 506 l
+528 574 l
+432 574 l
+h
+</path>
+<text transformations="translations" pos="480 562" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">I3</text>
+<text transformations="translations" pos="480 544" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=0  C1=0</text>
+<text transformations="translations" pos="480 532" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=0</text>
+<text transformations="translations" pos="480 516" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[00011]</text>
+<path stroke="0 0.3 0.8" fill="0.88 0.92 1" pen="1.2">
+8 346 m
+104 346 l
+104 414 l
+8 414 l
+h
+</path>
+<text transformations="translations" pos="56 402" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">L1</text>
+<text transformations="translations" pos="56 384" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=0  C1=0</text>
+<text transformations="translations" pos="56 372" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="56 356" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[00011]</text>
+<path stroke="0 0.3 0.8" fill="0.88 0.92 1" pen="1.2">
+120 346 m
+216 346 l
+216 414 l
+120 414 l
+h
+</path>
+<text transformations="translations" pos="168 402" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">L2</text>
+<text transformations="translations" pos="168 384" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=0  C1=0</text>
+<text transformations="translations" pos="168 372" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="168 356" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[00011]</text>
+<path stroke="0 0.3 0.8" fill="0.88 0.92 1" pen="1.2">
+192 346 m
+288 346 l
+288 414 l
+192 414 l
+h
+</path>
+<text transformations="translations" pos="240 402" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">L3</text>
+<text transformations="translations" pos="240 384" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=0  C1=0</text>
+<text transformations="translations" pos="240 372" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="240 356" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[00011]</text>
+<path stroke="0 0.3 0.8" fill="0.88 0.92 1" pen="1.2">
+304 346 m
+400 346 l
+400 414 l
+304 414 l
+h
+</path>
+<text transformations="translations" pos="352 402" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">L4</text>
+<text transformations="translations" pos="352 384" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=0  C1=0</text>
+<text transformations="translations" pos="352 372" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="352 356" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[00011]</text>
+<path stroke="0 0.3 0.8" fill="0.88 0.92 1" pen="1.2">
+376 346 m
+472 346 l
+472 414 l
+376 414 l
+h
+</path>
+<text transformations="translations" pos="424 402" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">L5</text>
+<text transformations="translations" pos="424 384" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=0  C1=0</text>
+<text transformations="translations" pos="424 372" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="424 356" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[00011]</text>
+<path stroke="0 0.3 0.8" fill="0.88 0.92 1" pen="1.2">
+488 346 m
+584 346 l
+584 414 l
+488 414 l
+h
+</path>
+<text transformations="translations" pos="536 402" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">L6</text>
+<text transformations="translations" pos="536 384" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=0  C1=0</text>
+<text transformations="translations" pos="536 372" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="536 356" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[00011]</text>
+<text transformations="translations" pos="296 290" stroke="0.5 0.5 0.5" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">Red square = changed  |  Red arrow = S=1 sent up  |  Colored border = active</text>
+</page>
+<page title="CYCLE 1">
+<text transformations="translations" pos="296 780" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="14" style="bold">Aggregate Summation: CYCLE 1</text>
+<text transformations="translations" pos="296 762" stroke="0.4 0.4 0.4" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">All nodes = 3 (00011)  |  Expected sum = 27 = 11011</text>
+<path stroke="0.75 0.75 0.75" pen="0.5" arrow="normal/small">
+112 574 m
+296 666 l
+</path>
+<path stroke="0.75 0.75 0.75" pen="0.5" arrow="normal/small">
+296 574 m
+296 666 l
+</path>
+<path stroke="0.75 0.75 0.75" pen="0.5" arrow="normal/small">
+480 574 m
+296 666 l
+</path>
+<path stroke="1 0 0" pen="1.2" arrow="normal/small">
+56 414 m
+112 506 l
+</path>
+<path stroke="none" fill="1 0.92 0.92" pen="0">
+75.0 455.0 m
+93.0 455.0 l
+93.0 465.0 l
+75.0 465.0 l
+h
+</path>
+<text transformations="translations" pos="84.0 460.0" stroke="1 0 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=1</text>
+<path stroke="1 0 0" pen="1.2" arrow="normal/small">
+168 414 m
+112 506 l
+</path>
+<path stroke="none" fill="1 0.92 0.92" pen="0">
+131.0 455.0 m
+149.0 455.0 l
+149.0 465.0 l
+131.0 465.0 l
+h
+</path>
+<text transformations="translations" pos="140.0 460.0" stroke="1 0 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=1</text>
+<path stroke="1 0 0" pen="1.2" arrow="normal/small">
+240 414 m
+296 506 l
+</path>
+<path stroke="none" fill="1 0.92 0.92" pen="0">
+259.0 455.0 m
+277.0 455.0 l
+277.0 465.0 l
+259.0 465.0 l
+h
+</path>
+<text transformations="translations" pos="268.0 460.0" stroke="1 0 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=1</text>
+<path stroke="1 0 0" pen="1.2" arrow="normal/small">
+352 414 m
+296 506 l
+</path>
+<path stroke="none" fill="1 0.92 0.92" pen="0">
+315.0 455.0 m
+333.0 455.0 l
+333.0 465.0 l
+315.0 465.0 l
+h
+</path>
+<text transformations="translations" pos="324.0 460.0" stroke="1 0 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=1</text>
+<path stroke="1 0 0" pen="1.2" arrow="normal/small">
+424 414 m
+480 506 l
+</path>
+<path stroke="none" fill="1 0.92 0.92" pen="0">
+443.0 455.0 m
+461.0 455.0 l
+461.0 465.0 l
+443.0 465.0 l
+h
+</path>
+<text transformations="translations" pos="452.0 460.0" stroke="1 0 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=1</text>
+<path stroke="1 0 0" pen="1.2" arrow="normal/small">
+536 414 m
+480 506 l
+</path>
+<path stroke="none" fill="1 0.92 0.92" pen="0">
+499.0 455.0 m
+517.0 455.0 l
+517.0 465.0 l
+499.0 465.0 l
+h
+</path>
+<text transformations="translations" pos="508.0 460.0" stroke="1 0 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=1</text>
+<path stroke="0.7 0.7 0.7" fill="0.94 0.94 0.94" pen="0.6">
+248 666 m
+344 666 l
+344 734 l
+248 734 l
+h
+</path>
+<text transformations="translations" pos="296 722" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">ROOT</text>
+<text transformations="translations" pos="296 704" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=0  C1=0</text>
+<text transformations="translations" pos="296 692" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=0</text>
+<text transformations="translations" pos="296 676" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[0000000]</text>
+<path stroke="0.7 0.7 0.7" fill="0.94 0.94 0.94" pen="0.6">
+64 506 m
+160 506 l
+160 574 l
+64 574 l
+h
+</path>
+<text transformations="translations" pos="112 562" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">I1</text>
+<text transformations="translations" pos="112 544" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=0  C1=0</text>
+<text transformations="translations" pos="112 532" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=0</text>
+<text transformations="translations" pos="112 516" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[00011]</text>
+<path stroke="0.7 0.7 0.7" fill="0.94 0.94 0.94" pen="0.6">
+248 506 m
+344 506 l
+344 574 l
+248 574 l
+h
+</path>
+<text transformations="translations" pos="296 562" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">I2</text>
+<text transformations="translations" pos="296 544" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=0  C1=0</text>
+<text transformations="translations" pos="296 532" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=0</text>
+<text transformations="translations" pos="296 516" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[00011]</text>
+<path stroke="0.7 0.7 0.7" fill="0.94 0.94 0.94" pen="0.6">
+432 506 m
+528 506 l
+528 574 l
+432 574 l
+h
+</path>
+<text transformations="translations" pos="480 562" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">I3</text>
+<text transformations="translations" pos="480 544" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=0  C1=0</text>
+<text transformations="translations" pos="480 532" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=0</text>
+<text transformations="translations" pos="480 516" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[00011]</text>
+<path stroke="0 0.3 0.8" fill="0.88 0.92 1" pen="1.2">
+8 346 m
+104 346 l
+104 414 l
+8 414 l
+h
+</path>
+<text transformations="translations" pos="56 402" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">L1</text>
+<text transformations="translations" pos="56 384" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=1  C1=0</text>
+<text transformations="translations" pos="56 372" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="56 356" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[10001]</text>
+<path stroke="1 0 0" fill="1 0 0" pen="0.4">
+98 408 m
+102 408 l
+102 412 l
+98 412 l
+h
+</path>
+<path stroke="0 0.3 0.8" fill="0.88 0.92 1" pen="1.2">
+120 346 m
+216 346 l
+216 414 l
+120 414 l
+h
+</path>
+<text transformations="translations" pos="168 402" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">L2</text>
+<text transformations="translations" pos="168 384" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=1  C1=0</text>
+<text transformations="translations" pos="168 372" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="168 356" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[10001]</text>
+<path stroke="1 0 0" fill="1 0 0" pen="0.4">
+210 408 m
+214 408 l
+214 412 l
+210 412 l
+h
+</path>
+<path stroke="0 0.3 0.8" fill="0.88 0.92 1" pen="1.2">
+192 346 m
+288 346 l
+288 414 l
+192 414 l
+h
+</path>
+<text transformations="translations" pos="240 402" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">L3</text>
+<text transformations="translations" pos="240 384" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=1  C1=0</text>
+<text transformations="translations" pos="240 372" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="240 356" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[10001]</text>
+<path stroke="1 0 0" fill="1 0 0" pen="0.4">
+282 408 m
+286 408 l
+286 412 l
+282 412 l
+h
+</path>
+<path stroke="0 0.3 0.8" fill="0.88 0.92 1" pen="1.2">
+304 346 m
+400 346 l
+400 414 l
+304 414 l
+h
+</path>
+<text transformations="translations" pos="352 402" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">L4</text>
+<text transformations="translations" pos="352 384" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=1  C1=0</text>
+<text transformations="translations" pos="352 372" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="352 356" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[10001]</text>
+<path stroke="1 0 0" fill="1 0 0" pen="0.4">
+394 408 m
+398 408 l
+398 412 l
+394 412 l
+h
+</path>
+<path stroke="0 0.3 0.8" fill="0.88 0.92 1" pen="1.2">
+376 346 m
+472 346 l
+472 414 l
+376 414 l
+h
+</path>
+<text transformations="translations" pos="424 402" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">L5</text>
+<text transformations="translations" pos="424 384" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=1  C1=0</text>
+<text transformations="translations" pos="424 372" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="424 356" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[10001]</text>
+<path stroke="1 0 0" fill="1 0 0" pen="0.4">
+466 408 m
+470 408 l
+470 412 l
+466 412 l
+h
+</path>
+<path stroke="0 0.3 0.8" fill="0.88 0.92 1" pen="1.2">
+488 346 m
+584 346 l
+584 414 l
+488 414 l
+h
+</path>
+<text transformations="translations" pos="536 402" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">L6</text>
+<text transformations="translations" pos="536 384" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=1  C1=0</text>
+<text transformations="translations" pos="536 372" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="536 356" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[10001]</text>
+<path stroke="1 0 0" fill="1 0 0" pen="0.4">
+578 408 m
+582 408 l
+582 412 l
+578 412 l
+h
+</path>
+<text transformations="translations" pos="296 290" stroke="0.5 0.5 0.5" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">Red square = changed  |  Red arrow = S=1 sent up  |  Colored border = active</text>
+</page>
+<page title="CYCLE 2">
+<text transformations="translations" pos="296 780" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="14" style="bold">Aggregate Summation: CYCLE 2</text>
+<text transformations="translations" pos="296 762" stroke="0.4 0.4 0.4" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">All nodes = 3 (00011)  |  Expected sum = 27 = 11011</text>
+<path stroke="1 0 0" pen="1.2" arrow="normal/small">
+112 574 m
+296 666 l
+</path>
+<path stroke="none" fill="1 0.92 0.92" pen="0">
+195.0 615.0 m
+213.0 615.0 l
+213.0 625.0 l
+195.0 625.0 l
+h
+</path>
+<text transformations="translations" pos="204.0 620.0" stroke="1 0 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=1</text>
+<path stroke="1 0 0" pen="1.2" arrow="normal/small">
+296 574 m
+296 666 l
+</path>
+<path stroke="none" fill="1 0.92 0.92" pen="0">
+287.0 615.0 m
+305.0 615.0 l
+305.0 625.0 l
+287.0 625.0 l
+h
+</path>
+<text transformations="translations" pos="296.0 620.0" stroke="1 0 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=1</text>
+<path stroke="1 0 0" pen="1.2" arrow="normal/small">
+480 574 m
+296 666 l
+</path>
+<path stroke="none" fill="1 0.92 0.92" pen="0">
+379.0 615.0 m
+397.0 615.0 l
+397.0 625.0 l
+379.0 625.0 l
+h
+</path>
+<text transformations="translations" pos="388.0 620.0" stroke="1 0 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=1</text>
+<path stroke="1 0 0" pen="1.2" arrow="normal/small">
+56 414 m
+112 506 l
+</path>
+<path stroke="none" fill="1 0.92 0.92" pen="0">
+75.0 455.0 m
+93.0 455.0 l
+93.0 465.0 l
+75.0 465.0 l
+h
+</path>
+<text transformations="translations" pos="84.0 460.0" stroke="1 0 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=1</text>
+<path stroke="1 0 0" pen="1.2" arrow="normal/small">
+168 414 m
+112 506 l
+</path>
+<path stroke="none" fill="1 0.92 0.92" pen="0">
+131.0 455.0 m
+149.0 455.0 l
+149.0 465.0 l
+131.0 465.0 l
+h
+</path>
+<text transformations="translations" pos="140.0 460.0" stroke="1 0 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=1</text>
+<path stroke="1 0 0" pen="1.2" arrow="normal/small">
+240 414 m
+296 506 l
+</path>
+<path stroke="none" fill="1 0.92 0.92" pen="0">
+259.0 455.0 m
+277.0 455.0 l
+277.0 465.0 l
+259.0 465.0 l
+h
+</path>
+<text transformations="translations" pos="268.0 460.0" stroke="1 0 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=1</text>
+<path stroke="1 0 0" pen="1.2" arrow="normal/small">
+352 414 m
+296 506 l
+</path>
+<path stroke="none" fill="1 0.92 0.92" pen="0">
+315.0 455.0 m
+333.0 455.0 l
+333.0 465.0 l
+315.0 465.0 l
+h
+</path>
+<text transformations="translations" pos="324.0 460.0" stroke="1 0 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=1</text>
+<path stroke="1 0 0" pen="1.2" arrow="normal/small">
+424 414 m
+480 506 l
+</path>
+<path stroke="none" fill="1 0.92 0.92" pen="0">
+443.0 455.0 m
+461.0 455.0 l
+461.0 465.0 l
+443.0 465.0 l
+h
+</path>
+<text transformations="translations" pos="452.0 460.0" stroke="1 0 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=1</text>
+<path stroke="1 0 0" pen="1.2" arrow="normal/small">
+536 414 m
+480 506 l
+</path>
+<path stroke="none" fill="1 0.92 0.92" pen="0">
+499.0 455.0 m
+517.0 455.0 l
+517.0 465.0 l
+499.0 465.0 l
+h
+</path>
+<text transformations="translations" pos="508.0 460.0" stroke="1 0 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=1</text>
+<path stroke="0.8 0 0" fill="1 0.88 0.88" pen="1.2">
+248 666 m
+344 666 l
+344 734 l
+248 734 l
+h
+</path>
+<text transformations="translations" pos="296 722" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">ROOT</text>
+<text transformations="translations" pos="296 704" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=1  C1=1</text>
+<text transformations="translations" pos="296 692" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="296 676" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[0000001]</text>
+<path stroke="1 0 0" fill="1 0 0" pen="0.4">
+338 728 m
+342 728 l
+342 732 l
+338 732 l
+h
+</path>
+<path stroke="0 0.6 0" fill="0.88 1 0.88" pen="1.2">
+64 506 m
+160 506 l
+160 574 l
+64 574 l
+h
+</path>
+<text transformations="translations" pos="112 562" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">I1</text>
+<text transformations="translations" pos="112 544" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=1  C1=1</text>
+<text transformations="translations" pos="112 532" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="112 516" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[10001]</text>
+<path stroke="1 0 0" fill="1 0 0" pen="0.4">
+154 568 m
+158 568 l
+158 572 l
+154 572 l
+h
+</path>
+<path stroke="0 0.6 0" fill="0.88 1 0.88" pen="1.2">
+248 506 m
+344 506 l
+344 574 l
+248 574 l
+h
+</path>
+<text transformations="translations" pos="296 562" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">I2</text>
+<text transformations="translations" pos="296 544" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=1  C1=1</text>
+<text transformations="translations" pos="296 532" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="296 516" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[10001]</text>
+<path stroke="1 0 0" fill="1 0 0" pen="0.4">
+338 568 m
+342 568 l
+342 572 l
+338 572 l
+h
+</path>
+<path stroke="0 0.6 0" fill="0.88 1 0.88" pen="1.2">
+432 506 m
+528 506 l
+528 574 l
+432 574 l
+h
+</path>
+<text transformations="translations" pos="480 562" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">I3</text>
+<text transformations="translations" pos="480 544" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=1  C1=1</text>
+<text transformations="translations" pos="480 532" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="480 516" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[10001]</text>
+<path stroke="1 0 0" fill="1 0 0" pen="0.4">
+522 568 m
+526 568 l
+526 572 l
+522 572 l
+h
+</path>
+<path stroke="0 0.3 0.8" fill="0.88 0.92 1" pen="1.2">
+8 346 m
+104 346 l
+104 414 l
+8 414 l
+h
+</path>
+<text transformations="translations" pos="56 402" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">L1</text>
+<text transformations="translations" pos="56 384" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=1  C1=0</text>
+<text transformations="translations" pos="56 372" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="56 356" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[11000]</text>
+<path stroke="1 0 0" fill="1 0 0" pen="0.4">
+98 408 m
+102 408 l
+102 412 l
+98 412 l
+h
+</path>
+<path stroke="0 0.3 0.8" fill="0.88 0.92 1" pen="1.2">
+120 346 m
+216 346 l
+216 414 l
+120 414 l
+h
+</path>
+<text transformations="translations" pos="168 402" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">L2</text>
+<text transformations="translations" pos="168 384" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=1  C1=0</text>
+<text transformations="translations" pos="168 372" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="168 356" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[11000]</text>
+<path stroke="1 0 0" fill="1 0 0" pen="0.4">
+210 408 m
+214 408 l
+214 412 l
+210 412 l
+h
+</path>
+<path stroke="0 0.3 0.8" fill="0.88 0.92 1" pen="1.2">
+192 346 m
+288 346 l
+288 414 l
+192 414 l
+h
+</path>
+<text transformations="translations" pos="240 402" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">L3</text>
+<text transformations="translations" pos="240 384" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=1  C1=0</text>
+<text transformations="translations" pos="240 372" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="240 356" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[11000]</text>
+<path stroke="1 0 0" fill="1 0 0" pen="0.4">
+282 408 m
+286 408 l
+286 412 l
+282 412 l
+h
+</path>
+<path stroke="0 0.3 0.8" fill="0.88 0.92 1" pen="1.2">
+304 346 m
+400 346 l
+400 414 l
+304 414 l
+h
+</path>
+<text transformations="translations" pos="352 402" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">L4</text>
+<text transformations="translations" pos="352 384" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=1  C1=0</text>
+<text transformations="translations" pos="352 372" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="352 356" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[11000]</text>
+<path stroke="1 0 0" fill="1 0 0" pen="0.4">
+394 408 m
+398 408 l
+398 412 l
+394 412 l
+h
+</path>
+<path stroke="0 0.3 0.8" fill="0.88 0.92 1" pen="1.2">
+376 346 m
+472 346 l
+472 414 l
+376 414 l
+h
+</path>
+<text transformations="translations" pos="424 402" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">L5</text>
+<text transformations="translations" pos="424 384" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=1  C1=0</text>
+<text transformations="translations" pos="424 372" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="424 356" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[11000]</text>
+<path stroke="1 0 0" fill="1 0 0" pen="0.4">
+466 408 m
+470 408 l
+470 412 l
+466 412 l
+h
+</path>
+<path stroke="0 0.3 0.8" fill="0.88 0.92 1" pen="1.2">
+488 346 m
+584 346 l
+584 414 l
+488 414 l
+h
+</path>
+<text transformations="translations" pos="536 402" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">L6</text>
+<text transformations="translations" pos="536 384" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=1  C1=0</text>
+<text transformations="translations" pos="536 372" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="536 356" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[11000]</text>
+<path stroke="1 0 0" fill="1 0 0" pen="0.4">
+578 408 m
+582 408 l
+582 412 l
+578 412 l
+h
+</path>
+<text transformations="translations" pos="296 330" stroke="0 0 0.5" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">Root accumulated: 1 = 1</text>
+<text transformations="translations" pos="296 290" stroke="0.5 0.5 0.5" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">Red square = changed  |  Red arrow = S=1 sent up  |  Colored border = active</text>
+</page>
+<page title="CYCLE 3">
+<text transformations="translations" pos="296 780" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="14" style="bold">Aggregate Summation: CYCLE 3</text>
+<text transformations="translations" pos="296 762" stroke="0.4 0.4 0.4" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">All nodes = 3 (00011)  |  Expected sum = 27 = 11011</text>
+<path stroke="0 0.3 0.8" pen="0.8" arrow="normal/small">
+112 574 m
+296 666 l
+</path>
+<path stroke="none" fill="1 1 1" pen="0">
+195.0 615.0 m
+213.0 615.0 l
+213.0 625.0 l
+195.0 625.0 l
+h
+</path>
+<text transformations="translations" pos="204.0 620.0" stroke="0.4 0.4 0.4" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=0</text>
+<path stroke="0 0.3 0.8" pen="0.8" arrow="normal/small">
+296 574 m
+296 666 l
+</path>
+<path stroke="none" fill="1 1 1" pen="0">
+287.0 615.0 m
+305.0 615.0 l
+305.0 625.0 l
+287.0 625.0 l
+h
+</path>
+<text transformations="translations" pos="296.0 620.0" stroke="0.4 0.4 0.4" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=0</text>
+<path stroke="0 0.3 0.8" pen="0.8" arrow="normal/small">
+480 574 m
+296 666 l
+</path>
+<path stroke="none" fill="1 1 1" pen="0">
+379.0 615.0 m
+397.0 615.0 l
+397.0 625.0 l
+379.0 625.0 l
+h
+</path>
+<text transformations="translations" pos="388.0 620.0" stroke="0.4 0.4 0.4" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=0</text>
+<path stroke="0 0.3 0.8" pen="0.8" arrow="normal/small">
+56 414 m
+112 506 l
+</path>
+<path stroke="none" fill="1 1 1" pen="0">
+75.0 455.0 m
+93.0 455.0 l
+93.0 465.0 l
+75.0 465.0 l
+h
+</path>
+<text transformations="translations" pos="84.0 460.0" stroke="0.4 0.4 0.4" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=0</text>
+<path stroke="0 0.3 0.8" pen="0.8" arrow="normal/small">
+168 414 m
+112 506 l
+</path>
+<path stroke="none" fill="1 1 1" pen="0">
+131.0 455.0 m
+149.0 455.0 l
+149.0 465.0 l
+131.0 465.0 l
+h
+</path>
+<text transformations="translations" pos="140.0 460.0" stroke="0.4 0.4 0.4" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=0</text>
+<path stroke="0 0.3 0.8" pen="0.8" arrow="normal/small">
+240 414 m
+296 506 l
+</path>
+<path stroke="none" fill="1 1 1" pen="0">
+259.0 455.0 m
+277.0 455.0 l
+277.0 465.0 l
+259.0 465.0 l
+h
+</path>
+<text transformations="translations" pos="268.0 460.0" stroke="0.4 0.4 0.4" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=0</text>
+<path stroke="0 0.3 0.8" pen="0.8" arrow="normal/small">
+352 414 m
+296 506 l
+</path>
+<path stroke="none" fill="1 1 1" pen="0">
+315.0 455.0 m
+333.0 455.0 l
+333.0 465.0 l
+315.0 465.0 l
+h
+</path>
+<text transformations="translations" pos="324.0 460.0" stroke="0.4 0.4 0.4" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=0</text>
+<path stroke="0 0.3 0.8" pen="0.8" arrow="normal/small">
+424 414 m
+480 506 l
+</path>
+<path stroke="none" fill="1 1 1" pen="0">
+443.0 455.0 m
+461.0 455.0 l
+461.0 465.0 l
+443.0 465.0 l
+h
+</path>
+<text transformations="translations" pos="452.0 460.0" stroke="0.4 0.4 0.4" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=0</text>
+<path stroke="0 0.3 0.8" pen="0.8" arrow="normal/small">
+536 414 m
+480 506 l
+</path>
+<path stroke="none" fill="1 1 1" pen="0">
+499.0 455.0 m
+517.0 455.0 l
+517.0 465.0 l
+499.0 465.0 l
+h
+</path>
+<text transformations="translations" pos="508.0 460.0" stroke="0.4 0.4 0.4" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=0</text>
+<path stroke="0.8 0 0" fill="1 0.88 0.88" pen="1.2">
+248 666 m
+344 666 l
+344 734 l
+248 734 l
+h
+</path>
+<text transformations="translations" pos="296 722" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">ROOT</text>
+<text transformations="translations" pos="296 704" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=1  C1=0</text>
+<text transformations="translations" pos="296 692" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="296 676" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[0000011]</text>
+<path stroke="1 0 0" fill="1 0 0" pen="0.4">
+338 728 m
+342 728 l
+342 732 l
+338 732 l
+h
+</path>
+<path stroke="0 0.6 0" fill="0.88 1 0.88" pen="1.2">
+64 506 m
+160 506 l
+160 574 l
+64 574 l
+h
+</path>
+<text transformations="translations" pos="112 562" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">I1</text>
+<text transformations="translations" pos="112 544" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=0  C1=0</text>
+<text transformations="translations" pos="112 532" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=1  St=1</text>
+<text transformations="translations" pos="112 516" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[11000]</text>
+<path stroke="1 0 0" fill="1 0 0" pen="0.4">
+154 568 m
+158 568 l
+158 572 l
+154 572 l
+h
+</path>
+<path stroke="0 0.6 0" fill="0.88 1 0.88" pen="1.2">
+248 506 m
+344 506 l
+344 574 l
+248 574 l
+h
+</path>
+<text transformations="translations" pos="296 562" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">I2</text>
+<text transformations="translations" pos="296 544" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=0  C1=0</text>
+<text transformations="translations" pos="296 532" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=1  St=1</text>
+<text transformations="translations" pos="296 516" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[11000]</text>
+<path stroke="1 0 0" fill="1 0 0" pen="0.4">
+338 568 m
+342 568 l
+342 572 l
+338 572 l
+h
+</path>
+<path stroke="0 0.6 0" fill="0.88 1 0.88" pen="1.2">
+432 506 m
+528 506 l
+528 574 l
+432 574 l
+h
+</path>
+<text transformations="translations" pos="480 562" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">I3</text>
+<text transformations="translations" pos="480 544" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=0  C1=0</text>
+<text transformations="translations" pos="480 532" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=1  St=1</text>
+<text transformations="translations" pos="480 516" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[11000]</text>
+<path stroke="1 0 0" fill="1 0 0" pen="0.4">
+522 568 m
+526 568 l
+526 572 l
+522 572 l
+h
+</path>
+<path stroke="0 0.3 0.8" fill="0.88 0.92 1" pen="1.2">
+8 346 m
+104 346 l
+104 414 l
+8 414 l
+h
+</path>
+<text transformations="translations" pos="56 402" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">L1</text>
+<text transformations="translations" pos="56 384" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=0  C1=0</text>
+<text transformations="translations" pos="56 372" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="56 356" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[01100]</text>
+<path stroke="1 0 0" fill="1 0 0" pen="0.4">
+98 408 m
+102 408 l
+102 412 l
+98 412 l
+h
+</path>
+<path stroke="0 0.3 0.8" fill="0.88 0.92 1" pen="1.2">
+120 346 m
+216 346 l
+216 414 l
+120 414 l
+h
+</path>
+<text transformations="translations" pos="168 402" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">L2</text>
+<text transformations="translations" pos="168 384" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=0  C1=0</text>
+<text transformations="translations" pos="168 372" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="168 356" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[01100]</text>
+<path stroke="1 0 0" fill="1 0 0" pen="0.4">
+210 408 m
+214 408 l
+214 412 l
+210 412 l
+h
+</path>
+<path stroke="0 0.3 0.8" fill="0.88 0.92 1" pen="1.2">
+192 346 m
+288 346 l
+288 414 l
+192 414 l
+h
+</path>
+<text transformations="translations" pos="240 402" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">L3</text>
+<text transformations="translations" pos="240 384" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=0  C1=0</text>
+<text transformations="translations" pos="240 372" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="240 356" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[01100]</text>
+<path stroke="1 0 0" fill="1 0 0" pen="0.4">
+282 408 m
+286 408 l
+286 412 l
+282 412 l
+h
+</path>
+<path stroke="0 0.3 0.8" fill="0.88 0.92 1" pen="1.2">
+304 346 m
+400 346 l
+400 414 l
+304 414 l
+h
+</path>
+<text transformations="translations" pos="352 402" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">L4</text>
+<text transformations="translations" pos="352 384" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=0  C1=0</text>
+<text transformations="translations" pos="352 372" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="352 356" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[01100]</text>
+<path stroke="1 0 0" fill="1 0 0" pen="0.4">
+394 408 m
+398 408 l
+398 412 l
+394 412 l
+h
+</path>
+<path stroke="0 0.3 0.8" fill="0.88 0.92 1" pen="1.2">
+376 346 m
+472 346 l
+472 414 l
+376 414 l
+h
+</path>
+<text transformations="translations" pos="424 402" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">L5</text>
+<text transformations="translations" pos="424 384" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=0  C1=0</text>
+<text transformations="translations" pos="424 372" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="424 356" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[01100]</text>
+<path stroke="1 0 0" fill="1 0 0" pen="0.4">
+466 408 m
+470 408 l
+470 412 l
+466 412 l
+h
+</path>
+<path stroke="0 0.3 0.8" fill="0.88 0.92 1" pen="1.2">
+488 346 m
+584 346 l
+584 414 l
+488 414 l
+h
+</path>
+<text transformations="translations" pos="536 402" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">L6</text>
+<text transformations="translations" pos="536 384" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=0  C1=0</text>
+<text transformations="translations" pos="536 372" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="536 356" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[01100]</text>
+<path stroke="1 0 0" fill="1 0 0" pen="0.4">
+578 408 m
+582 408 l
+582 412 l
+578 412 l
+h
+</path>
+<text transformations="translations" pos="296 330" stroke="0 0 0.5" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">Root accumulated: 11 = 3</text>
+<text transformations="translations" pos="296 290" stroke="0.5 0.5 0.5" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">Red square = changed  |  Red arrow = S=1 sent up  |  Colored border = active</text>
+</page>
+<page title="CYCLE 4">
+<text transformations="translations" pos="296 780" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="14" style="bold">Aggregate Summation: CYCLE 4</text>
+<text transformations="translations" pos="296 762" stroke="0.4 0.4 0.4" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">All nodes = 3 (00011)  |  Expected sum = 27 = 11011</text>
+<path stroke="0 0.3 0.8" pen="0.8" arrow="normal/small">
+112 574 m
+296 666 l
+</path>
+<path stroke="none" fill="1 1 1" pen="0">
+195.0 615.0 m
+213.0 615.0 l
+213.0 625.0 l
+195.0 625.0 l
+h
+</path>
+<text transformations="translations" pos="204.0 620.0" stroke="0.4 0.4 0.4" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=0</text>
+<path stroke="0 0.3 0.8" pen="0.8" arrow="normal/small">
+296 574 m
+296 666 l
+</path>
+<path stroke="none" fill="1 1 1" pen="0">
+287.0 615.0 m
+305.0 615.0 l
+305.0 625.0 l
+287.0 625.0 l
+h
+</path>
+<text transformations="translations" pos="296.0 620.0" stroke="0.4 0.4 0.4" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=0</text>
+<path stroke="0 0.3 0.8" pen="0.8" arrow="normal/small">
+480 574 m
+296 666 l
+</path>
+<path stroke="none" fill="1 1 1" pen="0">
+379.0 615.0 m
+397.0 615.0 l
+397.0 625.0 l
+379.0 625.0 l
+h
+</path>
+<text transformations="translations" pos="388.0 620.0" stroke="0.4 0.4 0.4" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=0</text>
+<path stroke="0 0.3 0.8" pen="0.8" arrow="normal/small">
+56 414 m
+112 506 l
+</path>
+<path stroke="none" fill="1 1 1" pen="0">
+75.0 455.0 m
+93.0 455.0 l
+93.0 465.0 l
+75.0 465.0 l
+h
+</path>
+<text transformations="translations" pos="84.0 460.0" stroke="0.4 0.4 0.4" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=0</text>
+<path stroke="0 0.3 0.8" pen="0.8" arrow="normal/small">
+168 414 m
+112 506 l
+</path>
+<path stroke="none" fill="1 1 1" pen="0">
+131.0 455.0 m
+149.0 455.0 l
+149.0 465.0 l
+131.0 465.0 l
+h
+</path>
+<text transformations="translations" pos="140.0 460.0" stroke="0.4 0.4 0.4" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=0</text>
+<path stroke="0 0.3 0.8" pen="0.8" arrow="normal/small">
+240 414 m
+296 506 l
+</path>
+<path stroke="none" fill="1 1 1" pen="0">
+259.0 455.0 m
+277.0 455.0 l
+277.0 465.0 l
+259.0 465.0 l
+h
+</path>
+<text transformations="translations" pos="268.0 460.0" stroke="0.4 0.4 0.4" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=0</text>
+<path stroke="0 0.3 0.8" pen="0.8" arrow="normal/small">
+352 414 m
+296 506 l
+</path>
+<path stroke="none" fill="1 1 1" pen="0">
+315.0 455.0 m
+333.0 455.0 l
+333.0 465.0 l
+315.0 465.0 l
+h
+</path>
+<text transformations="translations" pos="324.0 460.0" stroke="0.4 0.4 0.4" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=0</text>
+<path stroke="0 0.3 0.8" pen="0.8" arrow="normal/small">
+424 414 m
+480 506 l
+</path>
+<path stroke="none" fill="1 1 1" pen="0">
+443.0 455.0 m
+461.0 455.0 l
+461.0 465.0 l
+443.0 465.0 l
+h
+</path>
+<text transformations="translations" pos="452.0 460.0" stroke="0.4 0.4 0.4" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=0</text>
+<path stroke="0 0.3 0.8" pen="0.8" arrow="normal/small">
+536 414 m
+480 506 l
+</path>
+<path stroke="none" fill="1 1 1" pen="0">
+499.0 455.0 m
+517.0 455.0 l
+517.0 465.0 l
+499.0 465.0 l
+h
+</path>
+<text transformations="translations" pos="508.0 460.0" stroke="0.4 0.4 0.4" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=0</text>
+<path stroke="0.8 0 0" fill="1 0.88 0.88" pen="1.2">
+248 666 m
+344 666 l
+344 734 l
+248 734 l
+h
+</path>
+<text transformations="translations" pos="296 722" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">ROOT</text>
+<text transformations="translations" pos="296 704" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=0  C1=0</text>
+<text transformations="translations" pos="296 692" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="296 676" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[0000011]</text>
+<path stroke="1 0 0" fill="1 0 0" pen="0.4">
+338 728 m
+342 728 l
+342 732 l
+338 732 l
+h
+</path>
+<path stroke="0 0.6 0" fill="0.88 1 0.88" pen="1.2">
+64 506 m
+160 506 l
+160 574 l
+64 574 l
+h
+</path>
+<text transformations="translations" pos="112 562" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">I1</text>
+<text transformations="translations" pos="112 544" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=0  C1=1</text>
+<text transformations="translations" pos="112 532" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="112 516" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[01100]</text>
+<path stroke="1 0 0" fill="1 0 0" pen="0.4">
+154 568 m
+158 568 l
+158 572 l
+154 572 l
+h
+</path>
+<path stroke="0 0.6 0" fill="0.88 1 0.88" pen="1.2">
+248 506 m
+344 506 l
+344 574 l
+248 574 l
+h
+</path>
+<text transformations="translations" pos="296 562" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">I2</text>
+<text transformations="translations" pos="296 544" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=0  C1=1</text>
+<text transformations="translations" pos="296 532" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="296 516" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[01100]</text>
+<path stroke="1 0 0" fill="1 0 0" pen="0.4">
+338 568 m
+342 568 l
+342 572 l
+338 572 l
+h
+</path>
+<path stroke="0 0.6 0" fill="0.88 1 0.88" pen="1.2">
+432 506 m
+528 506 l
+528 574 l
+432 574 l
+h
+</path>
+<text transformations="translations" pos="480 562" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">I3</text>
+<text transformations="translations" pos="480 544" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=0  C1=1</text>
+<text transformations="translations" pos="480 532" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="480 516" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[01100]</text>
+<path stroke="1 0 0" fill="1 0 0" pen="0.4">
+522 568 m
+526 568 l
+526 572 l
+522 572 l
+h
+</path>
+<path stroke="0 0.3 0.8" fill="0.88 0.92 1" pen="1.2">
+8 346 m
+104 346 l
+104 414 l
+8 414 l
+h
+</path>
+<text transformations="translations" pos="56 402" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">L1</text>
+<text transformations="translations" pos="56 384" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=0  C1=0</text>
+<text transformations="translations" pos="56 372" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="56 356" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[00110]</text>
+<path stroke="1 0 0" fill="1 0 0" pen="0.4">
+98 408 m
+102 408 l
+102 412 l
+98 412 l
+h
+</path>
+<path stroke="0 0.3 0.8" fill="0.88 0.92 1" pen="1.2">
+120 346 m
+216 346 l
+216 414 l
+120 414 l
+h
+</path>
+<text transformations="translations" pos="168 402" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">L2</text>
+<text transformations="translations" pos="168 384" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=0  C1=0</text>
+<text transformations="translations" pos="168 372" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="168 356" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[00110]</text>
+<path stroke="1 0 0" fill="1 0 0" pen="0.4">
+210 408 m
+214 408 l
+214 412 l
+210 412 l
+h
+</path>
+<path stroke="0 0.3 0.8" fill="0.88 0.92 1" pen="1.2">
+192 346 m
+288 346 l
+288 414 l
+192 414 l
+h
+</path>
+<text transformations="translations" pos="240 402" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">L3</text>
+<text transformations="translations" pos="240 384" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=0  C1=0</text>
+<text transformations="translations" pos="240 372" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="240 356" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[00110]</text>
+<path stroke="1 0 0" fill="1 0 0" pen="0.4">
+282 408 m
+286 408 l
+286 412 l
+282 412 l
+h
+</path>
+<path stroke="0 0.3 0.8" fill="0.88 0.92 1" pen="1.2">
+304 346 m
+400 346 l
+400 414 l
+304 414 l
+h
+</path>
+<text transformations="translations" pos="352 402" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">L4</text>
+<text transformations="translations" pos="352 384" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=0  C1=0</text>
+<text transformations="translations" pos="352 372" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="352 356" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[00110]</text>
+<path stroke="1 0 0" fill="1 0 0" pen="0.4">
+394 408 m
+398 408 l
+398 412 l
+394 412 l
+h
+</path>
+<path stroke="0 0.3 0.8" fill="0.88 0.92 1" pen="1.2">
+376 346 m
+472 346 l
+472 414 l
+376 414 l
+h
+</path>
+<text transformations="translations" pos="424 402" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">L5</text>
+<text transformations="translations" pos="424 384" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=0  C1=0</text>
+<text transformations="translations" pos="424 372" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="424 356" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[00110]</text>
+<path stroke="1 0 0" fill="1 0 0" pen="0.4">
+466 408 m
+470 408 l
+470 412 l
+466 412 l
+h
+</path>
+<path stroke="0 0.3 0.8" fill="0.88 0.92 1" pen="1.2">
+488 346 m
+584 346 l
+584 414 l
+488 414 l
+h
+</path>
+<text transformations="translations" pos="536 402" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">L6</text>
+<text transformations="translations" pos="536 384" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=0  C1=0</text>
+<text transformations="translations" pos="536 372" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="536 356" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[00110]</text>
+<path stroke="1 0 0" fill="1 0 0" pen="0.4">
+578 408 m
+582 408 l
+582 412 l
+578 412 l
+h
+</path>
+<text transformations="translations" pos="296 330" stroke="0 0 0.5" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">Root accumulated: 011 = 3</text>
+<text transformations="translations" pos="296 290" stroke="0.5 0.5 0.5" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">Red square = changed  |  Red arrow = S=1 sent up  |  Colored border = active</text>
+</page>
+<page title="CYCLE 5">
+<text transformations="translations" pos="296 780" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="14" style="bold">Aggregate Summation: CYCLE 5</text>
+<text transformations="translations" pos="296 762" stroke="0.4 0.4 0.4" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">All nodes = 3 (00011)  |  Expected sum = 27 = 11011</text>
+<path stroke="1 0 0" pen="1.2" arrow="normal/small">
+112 574 m
+296 666 l
+</path>
+<path stroke="none" fill="1 0.92 0.92" pen="0">
+195.0 615.0 m
+213.0 615.0 l
+213.0 625.0 l
+195.0 625.0 l
+h
+</path>
+<text transformations="translations" pos="204.0 620.0" stroke="1 0 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=1</text>
+<path stroke="1 0 0" pen="1.2" arrow="normal/small">
+296 574 m
+296 666 l
+</path>
+<path stroke="none" fill="1 0.92 0.92" pen="0">
+287.0 615.0 m
+305.0 615.0 l
+305.0 625.0 l
+287.0 625.0 l
+h
+</path>
+<text transformations="translations" pos="296.0 620.0" stroke="1 0 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=1</text>
+<path stroke="1 0 0" pen="1.2" arrow="normal/small">
+480 574 m
+296 666 l
+</path>
+<path stroke="none" fill="1 0.92 0.92" pen="0">
+379.0 615.0 m
+397.0 615.0 l
+397.0 625.0 l
+379.0 625.0 l
+h
+</path>
+<text transformations="translations" pos="388.0 620.0" stroke="1 0 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=1</text>
+<path stroke="0 0.3 0.8" pen="0.8" arrow="normal/small">
+56 414 m
+112 506 l
+</path>
+<path stroke="none" fill="1 1 1" pen="0">
+75.0 455.0 m
+93.0 455.0 l
+93.0 465.0 l
+75.0 465.0 l
+h
+</path>
+<text transformations="translations" pos="84.0 460.0" stroke="0.4 0.4 0.4" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=0</text>
+<path stroke="0 0.3 0.8" pen="0.8" arrow="normal/small">
+168 414 m
+112 506 l
+</path>
+<path stroke="none" fill="1 1 1" pen="0">
+131.0 455.0 m
+149.0 455.0 l
+149.0 465.0 l
+131.0 465.0 l
+h
+</path>
+<text transformations="translations" pos="140.0 460.0" stroke="0.4 0.4 0.4" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=0</text>
+<path stroke="0 0.3 0.8" pen="0.8" arrow="normal/small">
+240 414 m
+296 506 l
+</path>
+<path stroke="none" fill="1 1 1" pen="0">
+259.0 455.0 m
+277.0 455.0 l
+277.0 465.0 l
+259.0 465.0 l
+h
+</path>
+<text transformations="translations" pos="268.0 460.0" stroke="0.4 0.4 0.4" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=0</text>
+<path stroke="0 0.3 0.8" pen="0.8" arrow="normal/small">
+352 414 m
+296 506 l
+</path>
+<path stroke="none" fill="1 1 1" pen="0">
+315.0 455.0 m
+333.0 455.0 l
+333.0 465.0 l
+315.0 465.0 l
+h
+</path>
+<text transformations="translations" pos="324.0 460.0" stroke="0.4 0.4 0.4" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=0</text>
+<path stroke="0 0.3 0.8" pen="0.8" arrow="normal/small">
+424 414 m
+480 506 l
+</path>
+<path stroke="none" fill="1 1 1" pen="0">
+443.0 455.0 m
+461.0 455.0 l
+461.0 465.0 l
+443.0 465.0 l
+h
+</path>
+<text transformations="translations" pos="452.0 460.0" stroke="0.4 0.4 0.4" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=0</text>
+<path stroke="0 0.3 0.8" pen="0.8" arrow="normal/small">
+536 414 m
+480 506 l
+</path>
+<path stroke="none" fill="1 1 1" pen="0">
+499.0 455.0 m
+517.0 455.0 l
+517.0 465.0 l
+499.0 465.0 l
+h
+</path>
+<text transformations="translations" pos="508.0 460.0" stroke="0.4 0.4 0.4" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=0</text>
+<path stroke="0.8 0 0" fill="1 0.88 0.88" pen="1.2">
+248 666 m
+344 666 l
+344 734 l
+248 734 l
+h
+</path>
+<text transformations="translations" pos="296 722" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">ROOT</text>
+<text transformations="translations" pos="296 704" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=1  C1=1</text>
+<text transformations="translations" pos="296 692" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="296 676" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[0001011]</text>
+<path stroke="1 0 0" fill="1 0 0" pen="0.4">
+338 728 m
+342 728 l
+342 732 l
+338 732 l
+h
+</path>
+<path stroke="0 0.6 0" fill="0.88 1 0.88" pen="1.2">
+64 506 m
+160 506 l
+160 574 l
+64 574 l
+h
+</path>
+<text transformations="translations" pos="112 562" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">I1</text>
+<text transformations="translations" pos="112 544" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=1  C1=0</text>
+<text transformations="translations" pos="112 532" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="112 516" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[00110]</text>
+<path stroke="1 0 0" fill="1 0 0" pen="0.4">
+154 568 m
+158 568 l
+158 572 l
+154 572 l
+h
+</path>
+<path stroke="0 0.6 0" fill="0.88 1 0.88" pen="1.2">
+248 506 m
+344 506 l
+344 574 l
+248 574 l
+h
+</path>
+<text transformations="translations" pos="296 562" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">I2</text>
+<text transformations="translations" pos="296 544" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=1  C1=0</text>
+<text transformations="translations" pos="296 532" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="296 516" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[00110]</text>
+<path stroke="1 0 0" fill="1 0 0" pen="0.4">
+338 568 m
+342 568 l
+342 572 l
+338 572 l
+h
+</path>
+<path stroke="0 0.6 0" fill="0.88 1 0.88" pen="1.2">
+432 506 m
+528 506 l
+528 574 l
+432 574 l
+h
+</path>
+<text transformations="translations" pos="480 562" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">I3</text>
+<text transformations="translations" pos="480 544" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=1  C1=0</text>
+<text transformations="translations" pos="480 532" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="480 516" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[00110]</text>
+<path stroke="1 0 0" fill="1 0 0" pen="0.4">
+522 568 m
+526 568 l
+526 572 l
+522 572 l
+h
+</path>
+<path stroke="0 0.3 0.8" fill="0.88 0.92 1" pen="1.2">
+8 346 m
+104 346 l
+104 414 l
+8 414 l
+h
+</path>
+<text transformations="translations" pos="56 402" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">L1</text>
+<text transformations="translations" pos="56 384" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=0  C1=0</text>
+<text transformations="translations" pos="56 372" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="56 356" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[00011]</text>
+<path stroke="1 0 0" fill="1 0 0" pen="0.4">
+98 408 m
+102 408 l
+102 412 l
+98 412 l
+h
+</path>
+<path stroke="0 0.3 0.8" fill="0.88 0.92 1" pen="1.2">
+120 346 m
+216 346 l
+216 414 l
+120 414 l
+h
+</path>
+<text transformations="translations" pos="168 402" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">L2</text>
+<text transformations="translations" pos="168 384" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=0  C1=0</text>
+<text transformations="translations" pos="168 372" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="168 356" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[00011]</text>
+<path stroke="1 0 0" fill="1 0 0" pen="0.4">
+210 408 m
+214 408 l
+214 412 l
+210 412 l
+h
+</path>
+<path stroke="0 0.3 0.8" fill="0.88 0.92 1" pen="1.2">
+192 346 m
+288 346 l
+288 414 l
+192 414 l
+h
+</path>
+<text transformations="translations" pos="240 402" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">L3</text>
+<text transformations="translations" pos="240 384" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=0  C1=0</text>
+<text transformations="translations" pos="240 372" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="240 356" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[00011]</text>
+<path stroke="1 0 0" fill="1 0 0" pen="0.4">
+282 408 m
+286 408 l
+286 412 l
+282 412 l
+h
+</path>
+<path stroke="0 0.3 0.8" fill="0.88 0.92 1" pen="1.2">
+304 346 m
+400 346 l
+400 414 l
+304 414 l
+h
+</path>
+<text transformations="translations" pos="352 402" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">L4</text>
+<text transformations="translations" pos="352 384" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=0  C1=0</text>
+<text transformations="translations" pos="352 372" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="352 356" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[00011]</text>
+<path stroke="1 0 0" fill="1 0 0" pen="0.4">
+394 408 m
+398 408 l
+398 412 l
+394 412 l
+h
+</path>
+<path stroke="0 0.3 0.8" fill="0.88 0.92 1" pen="1.2">
+376 346 m
+472 346 l
+472 414 l
+376 414 l
+h
+</path>
+<text transformations="translations" pos="424 402" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">L5</text>
+<text transformations="translations" pos="424 384" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=0  C1=0</text>
+<text transformations="translations" pos="424 372" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="424 356" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[00011]</text>
+<path stroke="1 0 0" fill="1 0 0" pen="0.4">
+466 408 m
+470 408 l
+470 412 l
+466 412 l
+h
+</path>
+<path stroke="0 0.3 0.8" fill="0.88 0.92 1" pen="1.2">
+488 346 m
+584 346 l
+584 414 l
+488 414 l
+h
+</path>
+<text transformations="translations" pos="536 402" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">L6</text>
+<text transformations="translations" pos="536 384" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=0  C1=0</text>
+<text transformations="translations" pos="536 372" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="536 356" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[00011]</text>
+<path stroke="1 0 0" fill="1 0 0" pen="0.4">
+578 408 m
+582 408 l
+582 412 l
+578 412 l
+h
+</path>
+<text transformations="translations" pos="296 330" stroke="0 0 0.5" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">Root accumulated: 1011 = 11</text>
+<text transformations="translations" pos="296 290" stroke="0.5 0.5 0.5" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">Red square = changed  |  Red arrow = S=1 sent up  |  Colored border = active</text>
+</page>
+<page title="CYCLE 6">
+<text transformations="translations" pos="296 780" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="14" style="bold">Aggregate Summation: CYCLE 6</text>
+<text transformations="translations" pos="296 762" stroke="0.4 0.4 0.4" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">All nodes = 3 (00011)  |  Expected sum = 27 = 11011</text>
+<path stroke="0 0.3 0.8" pen="0.8" arrow="normal/small">
+112 574 m
+296 666 l
+</path>
+<path stroke="none" fill="1 1 1" pen="0">
+195.0 615.0 m
+213.0 615.0 l
+213.0 625.0 l
+195.0 625.0 l
+h
+</path>
+<text transformations="translations" pos="204.0 620.0" stroke="0.4 0.4 0.4" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=0</text>
+<path stroke="0 0.3 0.8" pen="0.8" arrow="normal/small">
+296 574 m
+296 666 l
+</path>
+<path stroke="none" fill="1 1 1" pen="0">
+287.0 615.0 m
+305.0 615.0 l
+305.0 625.0 l
+287.0 625.0 l
+h
+</path>
+<text transformations="translations" pos="296.0 620.0" stroke="0.4 0.4 0.4" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=0</text>
+<path stroke="0 0.3 0.8" pen="0.8" arrow="normal/small">
+480 574 m
+296 666 l
+</path>
+<path stroke="none" fill="1 1 1" pen="0">
+379.0 615.0 m
+397.0 615.0 l
+397.0 625.0 l
+379.0 625.0 l
+h
+</path>
+<text transformations="translations" pos="388.0 620.0" stroke="0.4 0.4 0.4" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=0</text>
+<path stroke="0 0.3 0.8" pen="0.8" arrow="normal/small">
+56 414 m
+112 506 l
+</path>
+<path stroke="none" fill="1 1 1" pen="0">
+75.0 455.0 m
+93.0 455.0 l
+93.0 465.0 l
+75.0 465.0 l
+h
+</path>
+<text transformations="translations" pos="84.0 460.0" stroke="0.4 0.4 0.4" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=0</text>
+<path stroke="0 0.3 0.8" pen="0.8" arrow="normal/small">
+168 414 m
+112 506 l
+</path>
+<path stroke="none" fill="1 1 1" pen="0">
+131.0 455.0 m
+149.0 455.0 l
+149.0 465.0 l
+131.0 465.0 l
+h
+</path>
+<text transformations="translations" pos="140.0 460.0" stroke="0.4 0.4 0.4" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=0</text>
+<path stroke="0 0.3 0.8" pen="0.8" arrow="normal/small">
+240 414 m
+296 506 l
+</path>
+<path stroke="none" fill="1 1 1" pen="0">
+259.0 455.0 m
+277.0 455.0 l
+277.0 465.0 l
+259.0 465.0 l
+h
+</path>
+<text transformations="translations" pos="268.0 460.0" stroke="0.4 0.4 0.4" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=0</text>
+<path stroke="0 0.3 0.8" pen="0.8" arrow="normal/small">
+352 414 m
+296 506 l
+</path>
+<path stroke="none" fill="1 1 1" pen="0">
+315.0 455.0 m
+333.0 455.0 l
+333.0 465.0 l
+315.0 465.0 l
+h
+</path>
+<text transformations="translations" pos="324.0 460.0" stroke="0.4 0.4 0.4" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=0</text>
+<path stroke="0 0.3 0.8" pen="0.8" arrow="normal/small">
+424 414 m
+480 506 l
+</path>
+<path stroke="none" fill="1 1 1" pen="0">
+443.0 455.0 m
+461.0 455.0 l
+461.0 465.0 l
+443.0 465.0 l
+h
+</path>
+<text transformations="translations" pos="452.0 460.0" stroke="0.4 0.4 0.4" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=0</text>
+<path stroke="0 0.3 0.8" pen="0.8" arrow="normal/small">
+536 414 m
+480 506 l
+</path>
+<path stroke="none" fill="1 1 1" pen="0">
+499.0 455.0 m
+517.0 455.0 l
+517.0 465.0 l
+499.0 465.0 l
+h
+</path>
+<text transformations="translations" pos="508.0 460.0" stroke="0.4 0.4 0.4" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=0</text>
+<path stroke="0.8 0 0" fill="1 0.88 0.88" pen="1.2">
+248 666 m
+344 666 l
+344 734 l
+248 734 l
+h
+</path>
+<text transformations="translations" pos="296 722" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">ROOT</text>
+<text transformations="translations" pos="296 704" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=1  C1=0</text>
+<text transformations="translations" pos="296 692" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="296 676" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[0011011]</text>
+<path stroke="1 0 0" fill="1 0 0" pen="0.4">
+338 728 m
+342 728 l
+342 732 l
+338 732 l
+h
+</path>
+<path stroke="0 0.6 0" fill="0.88 1 0.88" pen="1.2">
+64 506 m
+160 506 l
+160 574 l
+64 574 l
+h
+</path>
+<text transformations="translations" pos="112 562" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">I1</text>
+<text transformations="translations" pos="112 544" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=0  C1=0</text>
+<text transformations="translations" pos="112 532" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="112 516" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[00011]</text>
+<path stroke="1 0 0" fill="1 0 0" pen="0.4">
+154 568 m
+158 568 l
+158 572 l
+154 572 l
+h
+</path>
+<path stroke="0 0.6 0" fill="0.88 1 0.88" pen="1.2">
+248 506 m
+344 506 l
+344 574 l
+248 574 l
+h
+</path>
+<text transformations="translations" pos="296 562" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">I2</text>
+<text transformations="translations" pos="296 544" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=0  C1=0</text>
+<text transformations="translations" pos="296 532" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="296 516" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[00011]</text>
+<path stroke="1 0 0" fill="1 0 0" pen="0.4">
+338 568 m
+342 568 l
+342 572 l
+338 572 l
+h
+</path>
+<path stroke="0 0.6 0" fill="0.88 1 0.88" pen="1.2">
+432 506 m
+528 506 l
+528 574 l
+432 574 l
+h
+</path>
+<text transformations="translations" pos="480 562" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">I3</text>
+<text transformations="translations" pos="480 544" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=0  C1=0</text>
+<text transformations="translations" pos="480 532" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="480 516" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[00011]</text>
+<path stroke="1 0 0" fill="1 0 0" pen="0.4">
+522 568 m
+526 568 l
+526 572 l
+522 572 l
+h
+</path>
+<path stroke="0 0.3 0.8" fill="0.88 0.92 1" pen="1.2">
+8 346 m
+104 346 l
+104 414 l
+8 414 l
+h
+</path>
+<text transformations="translations" pos="56 402" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">L1</text>
+<text transformations="translations" pos="56 384" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=0  C1=0</text>
+<text transformations="translations" pos="56 372" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="56 356" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[00011]</text>
+<path stroke="0 0.3 0.8" fill="0.88 0.92 1" pen="1.2">
+120 346 m
+216 346 l
+216 414 l
+120 414 l
+h
+</path>
+<text transformations="translations" pos="168 402" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">L2</text>
+<text transformations="translations" pos="168 384" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=0  C1=0</text>
+<text transformations="translations" pos="168 372" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="168 356" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[00011]</text>
+<path stroke="0 0.3 0.8" fill="0.88 0.92 1" pen="1.2">
+192 346 m
+288 346 l
+288 414 l
+192 414 l
+h
+</path>
+<text transformations="translations" pos="240 402" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">L3</text>
+<text transformations="translations" pos="240 384" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=0  C1=0</text>
+<text transformations="translations" pos="240 372" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="240 356" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[00011]</text>
+<path stroke="0 0.3 0.8" fill="0.88 0.92 1" pen="1.2">
+304 346 m
+400 346 l
+400 414 l
+304 414 l
+h
+</path>
+<text transformations="translations" pos="352 402" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">L4</text>
+<text transformations="translations" pos="352 384" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=0  C1=0</text>
+<text transformations="translations" pos="352 372" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="352 356" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[00011]</text>
+<path stroke="0 0.3 0.8" fill="0.88 0.92 1" pen="1.2">
+376 346 m
+472 346 l
+472 414 l
+376 414 l
+h
+</path>
+<text transformations="translations" pos="424 402" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">L5</text>
+<text transformations="translations" pos="424 384" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=0  C1=0</text>
+<text transformations="translations" pos="424 372" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="424 356" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[00011]</text>
+<path stroke="0 0.3 0.8" fill="0.88 0.92 1" pen="1.2">
+488 346 m
+584 346 l
+584 414 l
+488 414 l
+h
+</path>
+<text transformations="translations" pos="536 402" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">L6</text>
+<text transformations="translations" pos="536 384" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=0  C1=0</text>
+<text transformations="translations" pos="536 372" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="536 356" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[00011]</text>
+<text transformations="translations" pos="296 330" stroke="0 0 0.5" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">Root accumulated: 11011 = 27</text>
+<text transformations="translations" pos="296 290" stroke="0.5 0.5 0.5" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">Red square = changed  |  Red arrow = S=1 sent up  |  Colored border = active</text>
+</page>
+<page title="CYCLE 7 (DONE)">
+<text transformations="translations" pos="296 780" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="14" style="bold">Aggregate Summation: CYCLE 7 (DONE)</text>
+<text transformations="translations" pos="296 762" stroke="0.4 0.4 0.4" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">All nodes = 3 (00011)  |  Expected sum = 27 = 11011</text>
+<path stroke="0 0.3 0.8" pen="0.8" arrow="normal/small">
+112 574 m
+296 666 l
+</path>
+<path stroke="none" fill="1 1 1" pen="0">
+195.0 615.0 m
+213.0 615.0 l
+213.0 625.0 l
+195.0 625.0 l
+h
+</path>
+<text transformations="translations" pos="204.0 620.0" stroke="0.4 0.4 0.4" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=0</text>
+<path stroke="0 0.3 0.8" pen="0.8" arrow="normal/small">
+296 574 m
+296 666 l
+</path>
+<path stroke="none" fill="1 1 1" pen="0">
+287.0 615.0 m
+305.0 615.0 l
+305.0 625.0 l
+287.0 625.0 l
+h
+</path>
+<text transformations="translations" pos="296.0 620.0" stroke="0.4 0.4 0.4" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=0</text>
+<path stroke="0 0.3 0.8" pen="0.8" arrow="normal/small">
+480 574 m
+296 666 l
+</path>
+<path stroke="none" fill="1 1 1" pen="0">
+379.0 615.0 m
+397.0 615.0 l
+397.0 625.0 l
+379.0 625.0 l
+h
+</path>
+<text transformations="translations" pos="388.0 620.0" stroke="0.4 0.4 0.4" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=0</text>
+<path stroke="0 0.3 0.8" pen="0.8" arrow="normal/small">
+56 414 m
+112 506 l
+</path>
+<path stroke="none" fill="1 1 1" pen="0">
+75.0 455.0 m
+93.0 455.0 l
+93.0 465.0 l
+75.0 465.0 l
+h
+</path>
+<text transformations="translations" pos="84.0 460.0" stroke="0.4 0.4 0.4" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=0</text>
+<path stroke="0 0.3 0.8" pen="0.8" arrow="normal/small">
+168 414 m
+112 506 l
+</path>
+<path stroke="none" fill="1 1 1" pen="0">
+131.0 455.0 m
+149.0 455.0 l
+149.0 465.0 l
+131.0 465.0 l
+h
+</path>
+<text transformations="translations" pos="140.0 460.0" stroke="0.4 0.4 0.4" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=0</text>
+<path stroke="0 0.3 0.8" pen="0.8" arrow="normal/small">
+240 414 m
+296 506 l
+</path>
+<path stroke="none" fill="1 1 1" pen="0">
+259.0 455.0 m
+277.0 455.0 l
+277.0 465.0 l
+259.0 465.0 l
+h
+</path>
+<text transformations="translations" pos="268.0 460.0" stroke="0.4 0.4 0.4" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=0</text>
+<path stroke="0 0.3 0.8" pen="0.8" arrow="normal/small">
+352 414 m
+296 506 l
+</path>
+<path stroke="none" fill="1 1 1" pen="0">
+315.0 455.0 m
+333.0 455.0 l
+333.0 465.0 l
+315.0 465.0 l
+h
+</path>
+<text transformations="translations" pos="324.0 460.0" stroke="0.4 0.4 0.4" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=0</text>
+<path stroke="0 0.3 0.8" pen="0.8" arrow="normal/small">
+424 414 m
+480 506 l
+</path>
+<path stroke="none" fill="1 1 1" pen="0">
+443.0 455.0 m
+461.0 455.0 l
+461.0 465.0 l
+443.0 465.0 l
+h
+</path>
+<text transformations="translations" pos="452.0 460.0" stroke="0.4 0.4 0.4" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=0</text>
+<path stroke="0 0.3 0.8" pen="0.8" arrow="normal/small">
+536 414 m
+480 506 l
+</path>
+<path stroke="none" fill="1 1 1" pen="0">
+499.0 455.0 m
+517.0 455.0 l
+517.0 465.0 l
+499.0 465.0 l
+h
+</path>
+<text transformations="translations" pos="508.0 460.0" stroke="0.4 0.4 0.4" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">S=0</text>
+<path stroke="0.8 0 0" fill="1 0.88 0.88" pen="1.2">
+248 666 m
+344 666 l
+344 734 l
+248 734 l
+h
+</path>
+<text transformations="translations" pos="296 722" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">ROOT</text>
+<text transformations="translations" pos="296 704" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=0  C1=0</text>
+<text transformations="translations" pos="296 692" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="296 676" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[0011011]</text>
+<path stroke="1 0 0" fill="1 0 0" pen="0.4">
+338 728 m
+342 728 l
+342 732 l
+338 732 l
+h
+</path>
+<path stroke="0 0.6 0" fill="0.88 1 0.88" pen="1.2">
+64 506 m
+160 506 l
+160 574 l
+64 574 l
+h
+</path>
+<text transformations="translations" pos="112 562" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">I1</text>
+<text transformations="translations" pos="112 544" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=0  C1=0</text>
+<text transformations="translations" pos="112 532" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="112 516" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[00011]</text>
+<path stroke="0 0.6 0" fill="0.88 1 0.88" pen="1.2">
+248 506 m
+344 506 l
+344 574 l
+248 574 l
+h
+</path>
+<text transformations="translations" pos="296 562" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">I2</text>
+<text transformations="translations" pos="296 544" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=0  C1=0</text>
+<text transformations="translations" pos="296 532" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="296 516" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[00011]</text>
+<path stroke="0 0.6 0" fill="0.88 1 0.88" pen="1.2">
+432 506 m
+528 506 l
+528 574 l
+432 574 l
+h
+</path>
+<text transformations="translations" pos="480 562" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">I3</text>
+<text transformations="translations" pos="480 544" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=0  C1=0</text>
+<text transformations="translations" pos="480 532" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="480 516" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[00011]</text>
+<path stroke="0 0.3 0.8" fill="0.88 0.92 1" pen="1.2">
+8 346 m
+104 346 l
+104 414 l
+8 414 l
+h
+</path>
+<text transformations="translations" pos="56 402" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">L1</text>
+<text transformations="translations" pos="56 384" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=0  C1=0</text>
+<text transformations="translations" pos="56 372" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="56 356" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[00011]</text>
+<path stroke="0 0.3 0.8" fill="0.88 0.92 1" pen="1.2">
+120 346 m
+216 346 l
+216 414 l
+120 414 l
+h
+</path>
+<text transformations="translations" pos="168 402" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">L2</text>
+<text transformations="translations" pos="168 384" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=0  C1=0</text>
+<text transformations="translations" pos="168 372" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="168 356" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[00011]</text>
+<path stroke="0 0.3 0.8" fill="0.88 0.92 1" pen="1.2">
+192 346 m
+288 346 l
+288 414 l
+192 414 l
+h
+</path>
+<text transformations="translations" pos="240 402" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">L3</text>
+<text transformations="translations" pos="240 384" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=0  C1=0</text>
+<text transformations="translations" pos="240 372" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="240 356" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[00011]</text>
+<path stroke="0 0.3 0.8" fill="0.88 0.92 1" pen="1.2">
+304 346 m
+400 346 l
+400 414 l
+304 414 l
+h
+</path>
+<text transformations="translations" pos="352 402" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">L4</text>
+<text transformations="translations" pos="352 384" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=0  C1=0</text>
+<text transformations="translations" pos="352 372" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="352 356" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[00011]</text>
+<path stroke="0 0.3 0.8" fill="0.88 0.92 1" pen="1.2">
+376 346 m
+472 346 l
+472 414 l
+376 414 l
+h
+</path>
+<text transformations="translations" pos="424 402" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">L5</text>
+<text transformations="translations" pos="424 384" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=0  C1=0</text>
+<text transformations="translations" pos="424 372" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="424 356" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[00011]</text>
+<path stroke="0 0.3 0.8" fill="0.88 0.92 1" pen="1.2">
+488 346 m
+584 346 l
+584 414 l
+488 414 l
+h
+</path>
+<text transformations="translations" pos="536 402" stroke="black" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">L6</text>
+<text transformations="translations" pos="536 384" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">S=0  C1=0</text>
+<text transformations="translations" pos="536 372" stroke="0 0 0.6" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="7">C2=0  St=1</text>
+<text transformations="translations" pos="536 356" stroke="0 0.4 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="6">[00011]</text>
+<text transformations="translations" pos="296 330" stroke="0 0 0.5" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="9" style="bold">Root accumulated: 011011 = 27</text>
+<text transformations="translations" pos="296 310" stroke="0 0.5 0" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="10" style="bold">RESULT: 11011 = 27 = 9 x 3    CORRECT!</text>
+<text transformations="translations" pos="296 290" stroke="0.5 0.5 0.5" type="label" width="80" height="10" depth="0" halign="center" valign="center" size="5">Red square = changed  |  Red arrow = S=1 sent up  |  Colored border = active</text>
+</page>
+</ipe>

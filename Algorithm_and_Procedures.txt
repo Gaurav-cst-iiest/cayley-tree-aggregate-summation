@@ -1,0 +1,175 @@
+================================================================================
+AGGREGATE SUMMATION ON CAYLEY TREE — ALGORITHM + PROCEDURES
+================================================================================
+
+FORMULAS (CORRECTED Boolean expressions):
+  S_new  = l XOR r XOR s XOR C1
+  C1_new = MAJ(l,r,s) XOR (C1 AND (l XOR r XOR s)) XOR C2
+  C2_new = (l.r.s.C1) + (C2.MAJ(l,r,s)) + (C1.C2.(l+r+s))
+  MAJ(a,b,c) = (a.b)+(b.c)+(a.c)
+  (l+r+s) = l OR r OR s
+
+NODE FLAGS:
+  start : permission to compute (leaves=1, others=0 at init)
+  S     : sum bit sent to parent
+  C1    : carry low bit (stays inside node)
+  C2    : carry high bit (stays inside node)
+
+SIGNAL FLOW: LEAVES → INTERMEDIATES → ROOT (bottom-up)
+
+================================================================================
+PROCEDURE 1: send-sum (what a node SENDS upward)
+================================================================================
+
+Procedure send-sum(node j):
+  Require: memory word B_j, word length L = len(B_j)
+
+  if j is a LEAF:
+      if start_j = 1:
+          if clock_j < L:
+              S_j ← LSB of B_j          // read current LSB
+              send S_j to parent
+              Circular-Right-Shift(B_j)  // expose next bit as LSB
+          else:
+              S_j ← 0                   // data exhausted, send 0
+              send S_j to parent
+      end if
+
+  else if j is INTERMEDIATE:
+      if start_j = 1:
+          send S_j to parent             // S_j was computed in receive-sum
+      end if
+
+  clock_j ← clock_j + 1
+
+  // Termination
+  if clock_j > L + height AND C1_j = 0 AND C2_j = 0:
+      start_j ← 0
+  end if
+
+================================================================================
+PROCEDURE 2: receive-sum (what a node COMPUTES when it receives from children)
+================================================================================
+
+Procedure receive-sum(node j):
+  Require: memory word B_j, word length L = len(B_j)
+
+  if j is INTERMEDIATE:
+      l ← S of left child
+      r ← S of right child
+      if clock_j < L:
+          s ← LSB of B_j               // own data bit
+          Circular-Right-Shift(B_j)
+      else:
+          s ← 0                        // own data exhausted
+      end if
+
+      // Apply K-map logic block
+      xrs ← l XOR r XOR s
+      S_j  ← xrs XOR C1_j
+      C1_j ← MAJ(l,r,s) XOR (C1_j AND xrs) XOR C2_j
+      C2_j ← (l.r.s.C1_j) + (C2_j.MAJ(l,r,s)) + (C1_j.C2_j.(l+r+s))
+
+      start_j ← 1                      // activated on first receive
+
+  else if j is ROOT:
+      l ← S of child_1
+      r ← S of child_2
+      s ← S of child_3                 // root has 3 children, no own data bit
+
+      // Apply K-map logic block
+      xrs ← l XOR r XOR s
+      S_j  ← xrs XOR C1_j
+      C1_j ← MAJ(l,r,s) XOR (C1_j AND xrs) XOR C2_j
+      C2_j ← (l.r.s.C1_j) + (C2_j.MAJ(l,r,s)) + (C1_j.C2_j.(l+r+s))
+
+      // Store result bit into root memory
+      MSB of B_j ← S_j
+      Circular-Right-Shift(B_j)
+
+      start_j ← 1                      // activated on first receive
+  end if
+
+  // Termination
+  if clock_j > L + height AND C1_j = 0 AND C2_j = 0:
+      start_j ← 0
+  end if
+
+================================================================================
+LINE-BY-LINE EXPLANATION OF PROCEDURE 2
+================================================================================
+
+LINE: l ← S of left child
+      r ← S of right child
+  → The node reads the state flag (S) that each child sent up this cycle.
+    These are the partial sum bits from the subtree below.
+
+LINE: s ← LSB of B_j  (if clock < L, else s ← 0)
+  → The node reads its OWN current data bit (LSB of its memory word).
+    After all w bits are sent, it contributes 0 (no more data).
+
+LINE: Circular-Right-Shift(B_j)
+  → Rotates the memory word right by 1 bit so the NEXT bit becomes the
+    new LSB, ready for the next cycle.
+
+LINE: xrs ← l XOR r XOR s
+  → Computes the XOR of the three input bits. This is a helper used in
+    both S and C1 formulas. It equals 1 when an odd number of inputs are 1.
+
+LINE: S_j ← xrs XOR C1_j
+  → This is the SUM BIT output. It is the parity (bit 0) of
+    l + r + s + C1. C2 has weight 2 so it does NOT affect parity.
+    This bit is sent to the parent in Procedure 1.
+
+LINE: C1_j ← MAJ(l,r,s) XOR (C1_j AND xrs) XOR C2_j
+  → This is the NEW low carry bit. It captures bit 1 of the addition result.
+    MAJ(l,r,s) = 1 when 2 or more of l,r,s are 1 (majority vote).
+    The (C1 AND xrs) term adds the old carry's contribution.
+    XOR C2 folds in the old high carry.
+
+LINE: C2_j ← (l.r.s.C1_j) + (C2_j.MAJ(l,r,s)) + (C1_j.C2_j.(l+r+s))
+  → This is the NEW high carry bit. It captures bit 2 of the addition result.
+    C2_new=1 only when Total ≥ 4.
+    (l.r.s.C1): all four bits are 1 → Total=4 ≥ 4, C2=1.
+    (C2.MAJ): old C2 (weight 2) plus at least 2 of {l,r,s} → Total ≥ 4.
+    (C1.C2.(l+r+s)): both carries + at least one input → Total ≥ 4.
+
+LINE: MSB of B_j ← S_j  [ROOT only]
+  → Root stores each incoming sum bit into its memory word, building the
+    aggregate sum one bit at a time from LSB to MSB.
+
+LINE: start_j ← 0  [termination]
+  → Once all data bits are processed AND both carry flags are 0,
+    the node stops. Root's memory now holds the complete aggregate sum.
+
+================================================================================
+WHY TWO CARRY FLAGS (C1 and C2)?
+================================================================================
+At each intermediate node we add 3 bits (l, r, s) plus carry-in.
+Maximum sum = 1+1+1+1+2 = 6 (when C2=1, C1=1, l=r=s=1).
+6 in binary = 110, which needs 3 bits: sum bit + 2 carry bits.
+  bit 0 → S_new  (sent to parent)
+  bit 1 → C1_new (kept for next cycle)
+  bit 2 → C2_new (kept for next cycle, weighted as 2 in next addition)
+Without C2, the carry would overflow and the sum would be wrong.
+
+================================================================================
+CYCLE SUMMARY FOR EXAMPLE INPUT (All nodes = 3)
+================================================================================
+Input: All 9 non-root nodes = 3 = 00011 (5-bit)
+Expected sum = 9 × 3 = 27 = 11011
+
++-------+--------------+--------------+--------------+------------------+
+| Cycle | I1 (S,C1,C2) | I2 (S,C1,C2) | I3 (S,C1,C2) | ROOT bit stored  |
++-------+--------------+--------------+--------------+------------------+
+|   1   | (wait)       | (wait)       | (wait)       | —                |
+|   2   | 1, 1, 0      | 1, 1, 0      | 1, 1, 0      | bit[0] = 1       |
+|   3   | 0, 0, 1      | 0, 0, 1      | 0, 0, 1      | bit[1] = 1       |
+|   4   | 0, 1, 0      | 0, 1, 0      | 0, 1, 0      | bit[2] = 0       |
+|   5   | 1, 0, 0      | 1, 0, 0      | 1, 0, 0      | bit[3] = 1       |
+|   6   | 0, 0, 0      | 0, 0, 0      | 0, 0, 0      | bit[4] = 1       |
+|   7   | 0, 0, 0      | 0, 0, 0      | 0, 0, 0      | bit[5] = 0       |
++-------+--------------+--------------+--------------+------------------+
+
+Root memory (LSB→MSB): 1,1,0,1,1,0  →  binary 011011  →  decimal 27  ✓
+================================================================================

@@ -1,0 +1,237 @@
+================================================================================
+   IN-MEMORY AGGREGATE SUMMATION WITH CAYLEY TREE
+   (Following the style of Subrata Paul, Sukanta Das, Biplab K Sikdar,
+    "In-Memory Sorting-Searching with Cayley Tree", arXiv:2506.19379)
+================================================================================
+
+
+I. PROBLEM STATEMENT
+--------------------
+Given n-1 elements distributed among the non-root nodes of a Cayley tree
+of order eta and height h, compute the aggregate sum of all elements. The
+result is stored in the memory word of the root.
+
+
+II. IMC PLATFORM
+----------------
+Cayley tree: order eta = 2, height h = 3
+  - Root (level 0):         1 node  (stores aggregate sum)
+  - Intermediate (level 1): 3 nodes (each stores an element)
+  - Leaves (level 2):       6 nodes (each stores an element)
+  - Total: n = 10 nodes, 9 elements
+
+Each node j of the tree contains:
+  - B_j:     Memory word (w bits for non-root, w + ceil(log2(n)) bits for root)
+  - state_j: 1-bit flag (carries the sum-bit to parent)
+  - C1_j:    1-bit flag (carry-in, low bit)
+  - C2_j:    1-bit flag (carry-in, high bit)
+  - start_j: 1-bit flag (indicates permission to begin computation)
+
+The computation is bit-serial, processing from LSB to MSB.
+Signals flow from LEAVES → INTERMEDIATES → ROOT (bottom-up).
+
+
+III. TREE STRUCTURE
+-------------------
+
+                          [ROOT]
+                        /   |   \
+                      I1    I2    I3
+                     / \   / \   / \
+                   L1 L2  L3 L4  L5 L6
+
+
+IV. INITIALIZATION
+------------------
+  Leaves: start = 1, state = 0, C1 = 0, C2 = 0, B_j = element (w bits)
+  Intermediates: start = 0, state = 0, C1 = 0, C2 = 0, B_j = element (w bits)
+  Root: start = 0, state = 0, C1 = 0, C2 = 0, B_root = 0...0 (w+2 bits)
+
+Note: ONLY leaves have start=1 initially. The start signal propagates
+upward — when an intermediate receives data from its children, it knows
+computation has begun (sets its own start=1). Similarly for root.
+
+
+V. LOGIC BLOCK (K-MAP BASED)
+-----------------------------
+At each intermediate node and at the root, a combinational logic block
+computes the next values of state, C1, and C2. The logic block has 5
+inputs and 3 outputs.
+
+For INTERMEDIATE nodes:
+  Inputs:
+    l  = state received from left child
+    r  = state received from right child
+    s  = current data bit of own memory (LSB)
+    C1 = carry-in (low bit)
+    C2 = carry-in (high bit, weighted as 2)
+
+For ROOT node:
+  Inputs:
+    l  = state received from child_1 (left)
+    r  = state received from child_2 (middle)
+    s  = state received from child_3 (right)
+    C1 = carry-in (low bit)
+    C2 = carry-in (high bit, weighted as 2)
+
+Computation:
+  Total = l + r + s + C1 + 2 * C2     (range: 0 to 6)
+
+Outputs:
+  state_new = Total mod 2             (bit 0 of Total)
+  C1_new    = floor(Total / 2) mod 2  (bit 1 of Total)
+  C2_new    = floor(Total / 4)        (bit 2 of Total)
+
+
+COMPLETE TRUTH TABLE (32 entries):
+----------------------------------
+ l  r  s  C1  C2 | Total | state_new  C1_new  C2_new
+----+--+--+---+---+-------+-----------+--------+------
+ 0  0  0   0   0 |   0   |     0         0       0
+ 1  0  0   0   0 |   1   |     1         0       0
+ 0  1  0   0   0 |   1   |     1         0       0
+ 1  1  0   0   0 |   2   |     0         1       0
+ 0  0  1   0   0 |   1   |     1         0       0
+ 1  0  1   0   0 |   2   |     0         1       0
+ 0  1  1   0   0 |   2   |     0         1       0
+ 1  1  1   0   0 |   3   |     1         1       0
+ 0  0  0   1   0 |   1   |     1         0       0
+ 1  0  0   1   0 |   2   |     0         1       0
+ 0  1  0   1   0 |   2   |     0         1       0
+ 1  1  0   1   0 |   3   |     1         1       0
+ 0  0  1   1   0 |   2   |     0         1       0
+ 1  0  1   1   0 |   3   |     1         1       0
+ 0  1  1   1   0 |   3   |     1         1       0
+ 1  1  1   1   0 |   4   |     0         0       1
+ 0  0  0   0   1 |   2   |     0         1       0
+ 1  0  0   0   1 |   3   |     1         1       0
+ 0  1  0   0   1 |   3   |     1         1       0
+ 1  1  0   0   1 |   4   |     0         0       1
+ 0  0  1   0   1 |   3   |     1         1       0
+ 1  0  1   0   1 |   4   |     0         0       1
+ 0  1  1   0   1 |   4   |     0         0       1
+ 1  1  1   0   1 |   5   |     1         0       1
+ 0  0  0   1   1 |   3   |     1         1       0
+ 1  0  0   1   1 |   4   |     0         0       1
+ 0  1  0   1   1 |   4   |     0         0       1
+ 1  1  0   1   1 |   5   |     1         0       1
+ 0  0  1   1   1 |   4   |     0         0       1
+ 1  0  1   1   1 |   5   |     1         0       1
+ 0  1  1   1   1 |   5   |     1         0       1
+ 1  1  1   1   1 |   6   |     0         1       1
+
+Boolean Expressions (from K-map grouping):
+  state_new = l XOR r XOR s XOR C1
+  C1_new    = MAJ(l,r,s) XOR (C1 AND (l XOR r XOR s)) XOR C2
+  C2_new    = (l.r.s.C1) + (C2.MAJ(l,r,s)) + (C1.C2.(l+r+s))
+
+  where MAJ(a,b,c) = (a.b) + (b.c) + (a.c)
+        (l+r+s) means l OR r OR s
+
+Note: state_new does NOT depend on C2 because C2 has weight 2 (even),
+      so it does not affect the parity (bit 0) of the Total.
+Note: C2_new requires ALL FOUR of l,r,s,C1 to be 1 when C2=0 (since
+      Total must reach 4). When C2=1, at least 2 of {l,r,s,C1} must be 1.
+
+
+VI. PROCEDURES
+--------------
+
+Procedure 1: send-sum operation of a node j, 1 <= j <= n
+________________________________________________________________________________
+Require: A word B_j.
+  (Local Variable)
+  clock_j <- 0; state_j <- 0; start_j <- 1 if j in leaves, else 0;
+  L <- length(B_j)
+
+  Send: j sends one bit (state_j) to its parent:
+
+  if j in leaves then
+      if start_j = 1 then
+          if clock_j < L then
+              state_j <- LSB.B_j
+              send (state_j) to parent;
+              Circular-Right-Shift on B_j
+          else
+              state_j <- 0
+              send (state_j) to parent;
+          end if
+      end if
+
+  else if j in intermediate-nodes then
+      if start_j = 1 then
+          send (state_j) to parent;
+      end if
+  end if
+
+  clock_j <- clock_j + 1;
+
+  // Termination: after all bits sent and carries flushed
+  if clock_j > L + h and C1_j = 0 and C2_j = 0 then
+      start_j <- 0
+  end if
+________________________________________________________________________________
+
+
+Procedure 2: receive-sum operation of a node j, 1 <= j <= n
+________________________________________________________________________________
+Require: A word B_j.
+  (Local Variable)
+  clock_j <- 0; state_j <- 0; start_j <- 0; C1_j <- 0; C2_j <- 0;
+  L <- length(B_j)
+
+  Receive: j receives bits from its children:
+
+  if j = root then
+      if start_j = 0 then
+          // First time receiving from children: set start
+          start_j <- 1
+      end if
+      // Receive state bits from all eta+1 children
+      l <- state_child1
+      r <- state_child2
+      s <- state_child3
+      // Compute using K-map logic block
+      Total <- l + r + s + C1_j + 2 * C2_j
+      state_j <- Total mod 2
+      C1_j <- floor(Total / 2) mod 2
+      C2_j <- floor(Total / 4)
+      // Store sum bit into root memory
+      MSB.B_j <- state_j
+      Circular-Right-Shift on B_j
+
+  else if j in intermediate-nodes then
+      if start_j = 0 then
+          // First time receiving from children: set start
+          start_j <- 1
+      end if
+      // Receive state bits from left and right children
+      l <- state_leftchild
+      r <- state_rightchild
+      // Get own data bit (0 if data exhausted)
+      if clock_j < L then
+          s <- LSB.B_j
+      else
+          s <- 0
+      end if
+      // Compute using K-map logic block
+      Total <- l + r + s + C1_j + 2 * C2_j
+      state_j <- Total mod 2
+      C1_j <- floor(Total / 2) mod 2
+      C2_j <- floor(Total / 4)
+      // Shift memory for next bit
+      if clock_j < L then
+          Circular-Right-Shift on B_j
+      end if
+  end if
+
+  clock_j <- clock_j + 1;
+
+  // Termination
+  if clock_j > L + h and C1_j = 0 and C2_j = 0 then
+      start_j <- 0
+  end if
+________________________________________________________________________________
+
+
+---- CONTINUE_MARKER_001 ----
